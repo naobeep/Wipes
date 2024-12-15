@@ -1,19 +1,20 @@
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import Flip from 'gsap/Flip';
-import Draggable from 'gsap/Draggable';
 
 const TL = gsap.timeline();
 const circle = document.querySelector('.circle');
 const box = document.querySelector('.box');
 const stripe = document.querySelector('.stripe');
+const windmill = document.querySelector('.windmill');
 const covers = document.querySelectorAll('.cover');
 const images = document.querySelectorAll('img');
 const duration = 0.6;
 const coverColor = '#eaeaea';
 const angle = 90;
 const lines = 7;
+const division = 12;
+const SECTOR_ANGLE = 360 / division;
 const STEP = 100 / lines;
+const initialScale = 1.5;
 
 box.addEventListener('click', () => {
   TL.from(covers[0], {
@@ -22,7 +23,7 @@ box.addEventListener('click', () => {
   })
     .to(images[0], {
       opacity: 0,
-      scale: 1.1,
+      scale: initialScale,
       duration: 0,
     })
     .to(covers[0], {
@@ -73,7 +74,7 @@ circle.addEventListener('click', () => {
   })
     .to(images[1], {
       opacity: 0,
-      scale: 1.1,
+      scale: initialScale,
       duration: 0,
     })
     .to(covers[1], {
@@ -139,9 +140,6 @@ transparent ${STEP * (i + 1)}%,transparent ${STEP * (i + 1)}%`;
   stripeProps.hide += `transparent ${STEP * i}%,transparent ${STEP * (i + 1)}%,
 ${coverColor} ${STEP * (i + 1)}%,${coverColor}  ${STEP * (i + 1)}%,\n`;
 }
-console.log(stripeProps.initial);
-console.log(stripeProps.reveal);
-console.log(stripeProps.hide);
 
 stripe.addEventListener('click', () => {
   TL.from(covers[2], {
@@ -150,7 +148,7 @@ stripe.addEventListener('click', () => {
   })
     .to(images[2], {
       opacity: 0,
-      scale: 1.1,
+      scale: initialScale,
       duration: 0,
     })
     .to(covers[2], {
@@ -184,7 +182,84 @@ stripe.addEventListener('click', () => {
       {
         scale: 1,
         duration: duration / 2,
-        ease: 'back.out',
+        ease: 'power1.out',
+      },
+      '<'
+    );
+});
+
+const windmillProps = {
+  initial: `transparent 0deg,transparent 0deg`,
+  reveal: `transparent 0%,transparent 0%`,
+  hide: ``,
+};
+
+for (let i = 0; i < division; i++) {
+  windmillProps.initial += `,\n${coverColor} ${
+    SECTOR_ANGLE * i
+  }deg, ${coverColor}  ${SECTOR_ANGLE * i}deg,
+transparent ${SECTOR_ANGLE * i}deg, transparent ${SECTOR_ANGLE * (i + 1)}deg`;
+
+  windmillProps.reveal += `,\n${coverColor} ${
+    SECTOR_ANGLE * i
+  }deg,${coverColor}  ${SECTOR_ANGLE * (i + 1)}deg,
+transparent ${SECTOR_ANGLE * (i + 1)}deg,transparent ${
+    SECTOR_ANGLE * (i + 1)
+  }deg`;
+
+  windmillProps.hide += `transparent ${SECTOR_ANGLE * i}deg,transparent ${
+    SECTOR_ANGLE * (i + 1)
+  }deg,
+${coverColor} ${SECTOR_ANGLE * (i + 1)}deg,${coverColor}  ${
+    SECTOR_ANGLE * (i + 1)
+  }deg,\n`;
+}
+console.log(windmillProps.initial);
+console.log(windmillProps.reveal);
+console.log(windmillProps.hide);
+
+windmill.addEventListener('click', () => {
+  TL.from(covers[3], {
+    background: `none`,
+    duration: 0,
+  })
+    .to(images[3], {
+      opacity: 0,
+      scale: initialScale,
+      duration: 0,
+    })
+    .to(covers[3], {
+      background: `conic-gradient(
+      ${windmillProps.initial}
+      )
+      `,
+      duration: 0,
+    })
+    .to(covers[3], {
+      background: `conic-gradient(
+      ${windmillProps.reveal}
+        )`,
+      duration: duration / 2,
+      ease: 'none',
+    })
+    .to(images[3], {
+      opacity: 1,
+      duration: 0,
+    })
+    .to(covers[3], {
+      background: `conic-gradient(
+      ${windmillProps.hide}
+          transparent 100%,transparent 100%
+          )`,
+      duration: duration / 2,
+      ease: 'none',
+    })
+    .to(
+      images[3],
+      {
+        scale: 1,
+        duration: duration / 2,
+        ease: 'power1.out',
       },
       '<'
     );
