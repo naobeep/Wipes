@@ -33,6 +33,10 @@ class ImageRevealAnimation {
     return isNaN(parsedValue) ? null : parsedValue;
   }
 
+  _getInt(item, word) {
+    return parseInt(item.replace(word, ''));
+  }
+
   _determineAnimationType(classList) {
     const parseAnimationType = (prefix, defaultConfig, configCreator) => {
       const match = classList.find(item =>
@@ -45,6 +49,13 @@ class ImageRevealAnimation {
       return configCreator(num);
     };
 
+    const degMatch = classList.find(item => {
+      return new RegExp(/deg$/).test(item);
+    });
+    const angle = degMatch
+      ? this._getInt(degMatch, 'deg') + 90
+      : this.config.angle;
+
     const animationConfigs = [
       {
         prefix: 'stripe',
@@ -53,6 +64,7 @@ class ImageRevealAnimation {
           type: 'stripe',
           lines: num,
           step: 100 / num,
+          angle: angle,
         }),
       },
       {
@@ -81,6 +93,7 @@ class ImageRevealAnimation {
         type: 'stripe',
         lines: 1,
         step: 100,
+        angle: angle,
       }
     );
   }
@@ -129,9 +142,9 @@ class ImageRevealAnimation {
 
   _generateStripeGradientProps(props) {
     const stripeProps = {
-      initial: `${this.config.angle}deg, transparent 0%, transparent 0%`,
-      reveal: `${this.config.angle}deg, transparent 0%, transparent 0%`,
-      hide: `${this.config.angle}deg,`,
+      initial: `${props.angle}deg, transparent 0%, transparent 0%`,
+      reveal: `${props.angle}deg, transparent 0%, transparent 0%`,
+      hide: `${props.angle}deg,`,
     };
 
     for (let j = 0; j < props.lines; j++) {
