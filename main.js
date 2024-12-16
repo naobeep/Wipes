@@ -1,9 +1,11 @@
 import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 
 class ImageRevealAnimation {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
-    this.TL = gsap.timeline();
+    // this.TL = gsap.timeline();
     this.elements = this._selectAnimationElements();
     this.init();
   }
@@ -16,6 +18,8 @@ class ImageRevealAnimation {
       lines: options.lines ?? 5,
       division: options.division ?? 1,
       initialScale: options.initialScale ?? 1.5,
+      rootMargin: options.rootMargin ?? 80,
+      delay: options.delay ?? 0,
     };
   }
 
@@ -56,6 +60,25 @@ class ImageRevealAnimation {
       ? this._getInt(degMatch, 'deg') + 90
       : this.config.angle;
 
+    const rootMarginMatch = classList.find(item => {
+      return new RegExp(/root-margin/).test(item);
+    });
+
+    const rootMargin = rootMarginMatch
+      ? this._getInt(rootMarginMatch, 'root-margin')
+      : this.config.rootMargin;
+
+    const delayMatch = classList.find(item => {
+      return new RegExp(/delay/).test(item);
+    });
+
+    const delay = delayMatch
+      ? this._getInt(delayMatch, 'delay') * 1000
+      : this.config.delay;
+
+    console.log({ rootMarginMatch }, { delayMatch });
+    console.log({ rootMargin }, { delay });
+
     const animationConfigs = [
       {
         prefix: 'stripe',
@@ -65,6 +88,8 @@ class ImageRevealAnimation {
           lines: num,
           step: 100 / num,
           angle: angle,
+          rootMargin,
+          delay,
         }),
       },
       {
@@ -73,6 +98,8 @@ class ImageRevealAnimation {
         configCreator: num => ({
           type: 'windmill',
           division: num,
+          rootMargin,
+          delay,
         }),
       },
     ];
@@ -94,6 +121,8 @@ class ImageRevealAnimation {
         lines: 1,
         step: 100,
         angle: angle,
+        rootMargin,
+        delay,
       }
     );
   }
@@ -104,9 +133,28 @@ class ImageRevealAnimation {
         ? this._generateStripeGradientProps(props)
         : this._generateWindmillGradientProps(props);
 
+    console.log(cover, props.rootMargin);
+    this.TL = gsap.timeline({
+      scrollTrigger: {
+        trigger: cover,
+        start: `top ${props.rootMargin}%`,
+      },
+    });
+
     return () => {
-      this.TL.from(cover, { background: 'none', duration: 0 })
-        .to(image, { opacity: 0, scale: this.config.initialScale, duration: 0 })
+      this.TL.to(cover, {
+        background: 'none',
+        duration: 0,
+        scrollTrigger: {
+          trigger: cover,
+          start: `top ${props.rootMargin}%`,
+        },
+      })
+        .to(image, {
+          opacity: 0,
+          scale: this.config.initialScale,
+          duration: 0,
+        })
         .to(cover, {
           background: `${
             animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
@@ -193,7 +241,8 @@ class ImageRevealAnimation {
         props.type
       );
 
-      wipe.addEventListener('click', animationCreator);
+      // wipe.addEventListener('click', animationCreator);
+      animationCreator();
     });
   }
 }
