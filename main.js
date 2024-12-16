@@ -1,190 +1,190 @@
 import gsap from 'gsap';
 
-const TL = gsap.timeline();
-const wipes = document.querySelectorAll('.wipe');
-const covers = document.querySelectorAll('.cover');
-const images = document.querySelectorAll('img');
-const duration = 0.6;
-const coverColor = '#eaeaea';
-const angle = 90;
-const lines = 5;
-const division = 3;
-const SECTOR_ANGLE = 360 / division;
-const initialScale = 1.5;
+class ImageRevealAnimation {
+  constructor(options = {}) {
+    this.config = this._initializeConfig(options);
+    this.TL = gsap.timeline();
+    this.elements = this._selectAnimationElements();
+    this.init();
+  }
 
-function checkArray(arr) {
-  return arr.includes('stripe')
-    ? { type: 'stripe', lines, step: 100 / lines }
-    : arr.includes('windmill')
-    ? { type: 'windmill', division }
-    : { type: 'stripe', lines: 1, step: 100 };
-}
+  _initializeConfig(options) {
+    return {
+      duration: options.duration ?? 0.6,
+      coverColor: options.coverColor ?? '#eaeaea',
+      angle: options.angle ?? 90,
+      lines: options.lines ?? 5,
+      division: options.division ?? 1,
+      initialScale: options.initialScale ?? 1.5,
+    };
+  }
 
-for (const [i, wipe] of Object.entries(wipes)) {
-  const list = Array.from(wipe.classList);
-  const props = checkArray(list);
+  _selectAnimationElements() {
+    return {
+      wipes: document.querySelectorAll('.wipe'),
+      covers: document.querySelectorAll('.cover'),
+      images: document.querySelectorAll('img'),
+    };
+  }
 
-  switch (props.type) {
-    case 'stripe':
-      console.log('type : stripe');
-      const stripeProps = {
-        initial: `
-      ${angle}deg,
-      transparent 0%,transparent 0%
-      `,
-        reveal: `
-      ${angle}deg,
-      transparent 0%,transparent 0%`,
-        hide: `
-        ${angle}deg,\n`,
-      };
-      console.log(wipe, props.lines);
+  _extractIntFromString(input, prefix) {
+    const numericPart = input.slice(prefix.length);
+    const parsedValue = parseInt(numericPart, 10);
+    return isNaN(parsedValue) ? null : parsedValue;
+  }
 
-      for (let j = 0; j < props.lines; j++) {
-        stripeProps.initial += `,\n${coverColor} ${props.step * j}%, ${coverColor}  ${
-          props.step * j
-        }%,
-      transparent ${props.step * j}%, transparent ${props.step * (j + 1)}%`;
+  _determineAnimationType(classList) {
+    const parseAnimationType = (prefix, defaultConfig, configCreator) => {
+      const match = classList.find(item =>
+        new RegExp(`^${prefix}(\\d+)?$`).test(item)
+      );
 
-        stripeProps.reveal += `,\n${coverColor} ${props.step * j}%,${coverColor}  ${
-          props.step * (j + 1)
-        }%,
-      transparent ${props.step * (j + 1)}%,transparent ${props.step * (j + 1)}%`;
+      if (!match) return null;
 
-        stripeProps.hide += `transparent ${props.step * j}%,transparent ${
-          props.step * (j + 1)
-        }%,
-        ${coverColor} ${props.step * (j + 1)}%,${coverColor}  ${props.step * (j + 1)}%,\n`;
+      const num = this._extractIntFromString(match, prefix) ?? defaultConfig;
+      return configCreator(num);
+    };
+
+    const animationConfigs = [
+      {
+        prefix: 'stripe',
+        defaultConfig: this.config.lines,
+        configCreator: num => ({
+          type: 'stripe',
+          lines: num,
+          step: 100 / num,
+        }),
+      },
+      {
+        prefix: 'windmill',
+        defaultConfig: this.config.division,
+        configCreator: num => ({
+          type: 'windmill',
+          division: num,
+        }),
+      },
+    ];
+
+    // パイプライン的なアプローチで最初に見つかった有効な設定を返す
+    const config = animationConfigs
+      .map(config =>
+        parseAnimationType(
+          config.prefix,
+          config.defaultConfig,
+          config.configCreator
+        )
+      )
+      .find(result => result !== null);
+
+    return (
+      config ?? {
+        type: 'stripe',
+        lines: 1,
+        step: 100,
       }
+    );
+  }
 
-      wipe.addEventListener('click', () => {
-        TL.from(covers[i], {
-          background: `none`,
+  _createAnimationSequence(cover, image, props, animationType) {
+    const gradientProps =
+      animationType === 'stripe'
+        ? this._generateStripeGradientProps(props)
+        : this._generateWindmillGradientProps(props);
+
+    return () => {
+      this.TL.from(cover, { background: 'none', duration: 0 })
+        .to(image, { opacity: 0, scale: this.config.initialScale, duration: 0 })
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.initial})`,
           duration: 0,
         })
-          .to(images[i], {
-            opacity: 0,
-            scale: initialScale,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `linear-gradient(
-              ${stripeProps.initial}
-              )
-              `,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `linear-gradient(
-              ${stripeProps.reveal}
-              )`,
-            duration: duration / 2,
-            ease: 'none',
-          })
-          .to(images[i], {
-            opacity: 1,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `linear-gradient(
-            ${stripeProps.hide}
-                transparent 100%,transparent 100%
-                )`,
-            duration: duration / 2,
-            ease: 'none',
-          })
-          .to(
-            images[i],
-            {
-              scale: 1,
-              duration: duration / 2,
-              ease: 'power1.out',
-            },
-            '<'
-          );
-      });
-
-      break;
-    case 'windmill':
-      console.log('type : windmill');
-      const windmillProps = {
-        initial: `transparent 0deg,transparent 0deg`,
-        reveal: `transparent 0%,transparent 0%`,
-        hide: ``,
-      };
-
-      for (let j = 0; j < props.division; j++) {
-        windmillProps.initial += `,\n${coverColor} ${
-          SECTOR_ANGLE * j
-        }deg, ${coverColor}  ${SECTOR_ANGLE * j}deg,
-      transparent ${SECTOR_ANGLE * j}deg, transparent ${
-          SECTOR_ANGLE * (j + 1)
-        }deg`;
-
-        windmillProps.reveal += `,\n${coverColor} ${
-          SECTOR_ANGLE * j
-        }deg,${coverColor}  ${SECTOR_ANGLE * (j + 1)}deg,
-      transparent ${SECTOR_ANGLE * (j + 1)}deg,transparent ${
-          SECTOR_ANGLE * (j + 1)
-        }deg`;
-
-        windmillProps.hide += `transparent ${SECTOR_ANGLE * j}deg,transparent ${
-          SECTOR_ANGLE * (j + 1)
-        }deg,
-      ${coverColor} ${SECTOR_ANGLE * (j + 1)}deg,${coverColor}  ${
-          SECTOR_ANGLE * (j + 1)
-        }deg,\n`;
-      }
-
-      wipe.addEventListener('click', () => {
-        TL.from(covers[i], {
-          background: `none`,
-          duration: 0,
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.reveal})`,
+          duration: this.config.duration / 2,
+          ease: 'none',
         })
-          .to(images[i], {
-            opacity: 0,
-            scale: initialScale,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `conic-gradient(
-            ${windmillProps.initial}
-            )
-            `,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `conic-gradient(
-            ${windmillProps.reveal}
-              )`,
-            duration: duration / 2,
-            ease: 'none',
-          })
-          .to(images[i], {
-            opacity: 1,
-            duration: 0,
-          })
-          .to(covers[i], {
-            background: `conic-gradient(
-            ${windmillProps.hide}
-                transparent 100%,transparent 100%
-                )`,
-            duration: duration / 2,
-            ease: 'none',
-          })
-          .to(
-            images[i],
-            {
-              scale: 1,
-              duration: duration / 2,
-              ease: 'power1.out',
-            },
-            '<'
-          );
-      });
-      break;
+        .to(image, { opacity: 1, duration: 0 })
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.hide} transparent 100%, transparent 100%)`,
+          duration: this.config.duration / 2,
+          ease: 'none',
+        })
+        .to(
+          image,
+          {
+            scale: 1,
+            duration: this.config.duration / 2,
+            ease: 'power1.out',
+          },
+          '<'
+        );
+    };
+  }
 
-    default:
-      break;
+  _generateStripeGradientProps(props) {
+    const stripeProps = {
+      initial: `${this.config.angle}deg, transparent 0%, transparent 0%`,
+      reveal: `${this.config.angle}deg, transparent 0%, transparent 0%`,
+      hide: `${this.config.angle}deg,`,
+    };
+
+    for (let j = 0; j < props.lines; j++) {
+      const start = props.step * j;
+      const end = props.step * (j + 1);
+
+      stripeProps.initial += `, ${this.config.coverColor} ${start}%, ${this.config.coverColor} ${start}%, transparent ${start}%, transparent ${end}%`;
+      stripeProps.reveal += `, ${this.config.coverColor} ${start}%, ${this.config.coverColor} ${end}%, transparent ${end}%, transparent ${end}%`;
+      stripeProps.hide += ` transparent ${start}%, transparent ${end}%, ${this.config.coverColor} ${end}%, ${this.config.coverColor} ${end}%,`;
+    }
+
+    return stripeProps;
+  }
+
+  _generateWindmillGradientProps(props) {
+    const SECTOR_ANGLE = 360 / props.division;
+    const windmillProps = {
+      initial: 'transparent 0deg, transparent 0deg',
+      reveal: 'transparent 0%, transparent 0%',
+      hide: '',
+    };
+
+    for (let j = 0; j < props.division; j++) {
+      const start = SECTOR_ANGLE * j;
+      const end = SECTOR_ANGLE * (j + 1);
+
+      windmillProps.initial += `, ${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${start}deg, transparent ${start}deg, transparent ${end}deg`;
+      windmillProps.reveal += `, ${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${end}deg, transparent ${end}deg, transparent ${end}deg`;
+      windmillProps.hide += ` transparent ${start}deg, transparent ${end}deg, ${this.config.coverColor} ${end}deg, ${this.config.coverColor} ${end}deg,`;
+    }
+
+    return windmillProps;
+  }
+
+  init() {
+    this.elements.wipes.forEach((wipe, i) => {
+      const classList = Array.from(wipe.classList);
+      const props = this._determineAnimationType(classList);
+      const cover = this.elements.covers[i];
+      const image = this.elements.images[i];
+
+      const animationCreator = this._createAnimationSequence(
+        cover,
+        image,
+        props,
+        props.type
+      );
+
+      wipe.addEventListener('click', animationCreator);
+    });
   }
 }
+
+export default ImageRevealAnimation;
+
+new ImageRevealAnimation();
