@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 class ImageRevealAnimation {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
-    // this.tl = gsap.timeline();
+    this._initializeWipes();
     this.elements = this._selectAnimationElements();
     this.init();
   }
@@ -23,11 +23,22 @@ class ImageRevealAnimation {
     };
   }
 
+  _initializeWipes() {
+    const wipes = document.querySelectorAll('.wipe');
+
+    wipes.forEach(target => {
+      target.children[0].classList.add('wipe-item');
+      const cover = document.createElement('div');
+      cover.classList.add('cover');
+      target.append(cover);
+    });
+  }
+
   _selectAnimationElements() {
     return {
       wipes: document.querySelectorAll('.wipe'),
       covers: document.querySelectorAll('.cover'),
-      images: document.querySelectorAll('img'),
+      items: document.querySelectorAll('.wipe-item'),
     };
   }
 
@@ -39,6 +50,10 @@ class ImageRevealAnimation {
 
   _getInt(item, word) {
     return parseInt(item.replace(word, ''));
+  }
+
+  _getFloat(item, word) {
+    return parseFloat(item.replace(word, ''));
   }
 
   _determineAnimationType(classList) {
@@ -73,11 +88,8 @@ class ImageRevealAnimation {
     });
 
     const delay = delayMatch
-      ? this._getInt(delayMatch, 'delay') * 1000
+      ? this._getFloat(delayMatch, 'delay') * this.config.duration
       : this.config.delay;
-
-    console.log({ rootMarginMatch }, { delayMatch });
-    console.log({ rootMargin }, { delay });
 
     const animationConfigs = [
       {
@@ -127,14 +139,15 @@ class ImageRevealAnimation {
     );
   }
 
-  _createAnimationSequence(cover, image, props, animationType) {
+  _createAnimationSequence(cover, item, props, animationType) {
+    console.log(props.delay);
     const gradientProps =
       animationType === 'stripe'
         ? this._generateStripeGradientProps(props)
         : this._generateWindmillGradientProps(props);
 
-    console.log(cover, props.rootMargin);
     this.tl = gsap.timeline({
+      delay: props.delay,
       scrollTrigger: {
         trigger: cover,
         start: `top ${props.rootMargin}%`,
@@ -142,15 +155,16 @@ class ImageRevealAnimation {
     });
 
     return () => {
-      this.tl.to(cover, {
-        background: 'none',
-        duration: 0,
-        scrollTrigger: {
-          trigger: cover,
-          start: `top ${props.rootMargin}%`,
-        },
-      })
-        .to(image, {
+      this.tl
+        .to(cover, {
+          background: 'none',
+          duration: 0,
+          scrollTrigger: {
+            trigger: cover,
+            start: `top ${props.rootMargin}%`,
+          },
+        })
+        .to(item, {
           opacity: 0,
           scale: this.config.initialScale,
           duration: 0,
@@ -168,7 +182,7 @@ class ImageRevealAnimation {
           duration: this.config.duration / 2,
           ease: 'none',
         })
-        .to(image, { opacity: 1, duration: 0 })
+        .to(item, { opacity: 1, duration: 0 })
         .to(cover, {
           background: `${
             animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
@@ -177,14 +191,15 @@ class ImageRevealAnimation {
           ease: 'none',
         })
         .to(
-          image,
+          item,
           {
             scale: 1,
             duration: this.config.duration / 2,
             ease: 'power1.out',
           },
           '<'
-        );
+        )
+        .to(cover, { display: 'none' });
     };
   }
 
@@ -232,11 +247,11 @@ class ImageRevealAnimation {
       const classList = Array.from(wipe.classList);
       const props = this._determineAnimationType(classList);
       const cover = this.elements.covers[i];
-      const image = this.elements.images[i];
+      const item = this.elements.items[i];
 
       const animationCreator = this._createAnimationSequence(
         cover,
-        image,
+        item,
         props,
         props.type
       );
