@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 class ImageRevealAnimation {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
-    // this.TL = gsap.timeline();
+    // this.tl = gsap.timeline();
     this.elements = this._selectAnimationElements();
     this.init();
   }
@@ -134,7 +134,7 @@ class ImageRevealAnimation {
         : this._generateWindmillGradientProps(props);
 
     console.log(cover, props.rootMargin);
-    this.TL = gsap.timeline({
+    this.tl = gsap.timeline({
       scrollTrigger: {
         trigger: cover,
         start: `top ${props.rootMargin}%`,
@@ -142,7 +142,7 @@ class ImageRevealAnimation {
     });
 
     return () => {
-      this.TL.to(cover, {
+      this.tl.to(cover, {
         background: 'none',
         duration: 0,
         scrollTrigger: {
