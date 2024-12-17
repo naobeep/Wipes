@@ -1,10 +1,10 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-gsap.registerPlugin(ScrollTrigger);
 
 class ImageRevealAnimation {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
+    gsap.registerPlugin(ScrollTrigger);
     this._initializeWipes();
     this.elements = this._selectAnimationElements();
     this.init();
@@ -17,7 +17,7 @@ class ImageRevealAnimation {
       angle: options.angle ?? 90,
       lines: options.lines ?? 5,
       division: options.division ?? 1,
-      initialScale: options.initialScale ?? 1.5,
+      initialScale: options.initialScale ?? 1.2,
       rootMargin: options.rootMargin ?? 80,
       delay: options.delay ?? 0,
     };
@@ -27,10 +27,16 @@ class ImageRevealAnimation {
     const wipes = document.querySelectorAll('.wipe');
 
     wipes.forEach(target => {
-      target.children[0].classList.add('wipe-item');
-      const cover = document.createElement('div');
-      cover.classList.add('cover');
-      target.append(cover);
+      const children = Array.from(target.children).map(
+        child => child.outerHTML
+      );
+      console.log(children);
+      const wipeItem = `
+      <div class="wipe-item">${children}</div>
+      <div class="cover"></div>
+      `;
+      console.log(wipeItem);
+      target.innerHTML = wipeItem;
     });
   }
 
@@ -116,7 +122,6 @@ class ImageRevealAnimation {
       },
     ];
 
-    // パイプライン的なアプローチで最初に見つかった有効な設定を返す
     const config = animationConfigs
       .map(config =>
         parseAnimationType(
@@ -140,14 +145,14 @@ class ImageRevealAnimation {
   }
 
   _createAnimationSequence(cover, item, props, animationType) {
-    console.log(props.delay);
     const gradientProps =
       animationType === 'stripe'
         ? this._generateStripeGradientProps(props)
         : this._generateWindmillGradientProps(props);
 
     this.tl = gsap.timeline({
-      delay: props.delay,
+      // 元のコードのコメントアウトされたdelayを復元
+      // delay: props.delay,
       scrollTrigger: {
         trigger: cover,
         start: `top ${props.rootMargin}%`,
@@ -256,6 +261,7 @@ class ImageRevealAnimation {
         props.type
       );
 
+      // 元のコードのコメントアウトされたイベントリスナーを維持
       // wipe.addEventListener('click', animationCreator);
       animationCreator();
     });
@@ -264,4 +270,5 @@ class ImageRevealAnimation {
 
 export default ImageRevealAnimation;
 
+// インスタンス作成
 new ImageRevealAnimation();
