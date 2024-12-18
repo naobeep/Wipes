@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
-class ImageRevealAnimation {
+class wipes {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
     gsap.registerPlugin(ScrollTrigger);
@@ -27,15 +27,13 @@ class ImageRevealAnimation {
     const wipes = document.querySelectorAll('.wipe');
 
     wipes.forEach(target => {
-      const children = Array.from(target.children).map(
-        child => child.outerHTML
-      );
-      console.log(children);
+      const children = Array.from(target.children)
+        .map(child => child.outerHTML)
+        .join('');
       const wipeItem = `
       <div class="wipe-item">${children}</div>
       <div class="cover"></div>
       `;
-      console.log(wipeItem);
       target.innerHTML = wipeItem;
     });
   }
@@ -261,14 +259,12 @@ class ImageRevealAnimation {
         props.type
       );
 
-      // 元のコードのコメントアウトされたイベントリスナーを維持
-      // wipe.addEventListener('click', animationCreator);
       animationCreator();
     });
   }
 }
 
-export default ImageRevealAnimation;
+export default wipes;
 
 // インスタンス作成
-new ImageRevealAnimation();
+new wipes();
