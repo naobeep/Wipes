@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
-class wipes {
+class Wipes {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
     gsap.registerPlugin(ScrollTrigger);
@@ -264,7 +264,7 @@ class wipes {
   }
 }
 
-export default wipes;
+export default Wipes;
 
 // インスタンス作成
-new wipes();
+new Wipes();
