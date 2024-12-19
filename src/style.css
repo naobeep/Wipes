@@ -1,16 +1,6 @@
 body {
   margin: 20px 60px;
 }
-.box {
-  margin: 20px;
-  width: 300px;
-  height: 300px;
-  overflow: hidden;
-}
-
-.circle {
-  border-radius: 50%;
-}
 
 .cover {
   position: absolute;
@@ -26,6 +16,18 @@ body {
 
 .wipe {
   position: relative;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.box {
+  margin: 20px;
+  width: 300px;
+  height: 300px;
+}
+
+.circle {
+  border-radius: 50%;
 }
 
 figure {
