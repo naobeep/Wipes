@@ -8,14 +8,21 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Wipes</h1>
-    <div class="description">
-      <p>
-        スクロールに連動してアイテムを表示するプラグイン<br />
-        HTMLタグのクラス属性にwipeと入れるだけでワイプアニメーションを実装できます
-      </p>
-      <p>GSAPを使用しています。</p>
-    </div>
+    <header class="wipe"><h1>Wipes</h1></header>
+    <section class="description">
+      <div class="wipe delay">
+        <p>
+          スクロールに連動してアイテムを表示するプラグイン<br />
+          HTMLタグのクラス属性にwipeと入れるだけでワイプアニメーションを実装できます
+        </p>
+      </div>
+      <div class="wipe delay2">
+        <p>GSAPを使用しています。</p>
+      </div>
+      <div class="sample wipe delay3">
+        <pre><code>&lt;div class="<strong>wipe</strong>"&gt;アイテム&lt;/div&gt;</code></pre>
+      </div>
+    </section>
     <div class="box"></div>
     <h2>default</h2>
     <div class="grid">
@@ -28,9 +35,7 @@
       </div>
       <div class="card">
         <h3>wipe</h3>
-        <p>
-          アイテムの種類や数は問いません。配下にあるアイテムは自動的にラップされます
-        </p>
+        <p>配下にあるアイテムは自動的にラップされるので種類や数は問いません</p>
         <div class="wipe box">
           <div>
             <h3>item</h3>
