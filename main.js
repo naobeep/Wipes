@@ -251,8 +251,6 @@ class Wipes {
         props.type
       );
 
-      // 元のコードのコメントアウトされたイベントリスナーを維持
-      // wipe.addEventListener('click', animationCreator);
       animationCreator();
     });
   }
