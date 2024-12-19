@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
-class ImageRevealAnimation {
+class Wipes {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
     gsap.registerPlugin(ScrollTrigger);
@@ -258,7 +258,7 @@ class ImageRevealAnimation {
   }
 }
 
-export default ImageRevealAnimation;
+export default Wipes;
 
 // インスタンス作成
-new ImageRevealAnimation();
+new Wipes();
