@@ -2,42 +2,43 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
 class Wipes {
-  static DEFAULT_CONFIG = {
-    duration: 0.6,
-    coverColor: '#eaeaea',
-    angle: 90, // 左から右のために90度に変更
-    lines: 5,
-    division: 1,
-    initialScale: 1.2,
-    rootMargin: 80,
-    delay: 0,
-  };
-
   constructor(options = {}) {
-    this.config = { ...Wipes.DEFAULT_CONFIG, ...options };
+    this.config = this._initializeConfig(options);
+    gsap.registerPlugin(ScrollTrigger);
+    this._initializeWipes();
+    this.elements = this._selectAnimationElements();
     this.init();
   }
 
-  init() {
-    gsap.registerPlugin(ScrollTrigger);
-    this.initializeWipes();
-    const elements = this.getAnimationElements();
-    this.createAnimations(elements);
+  _initializeConfig(options) {
+    return {
+      duration: options.duration ?? 0.6,
+      coverColor: options.coverColor ?? '#eaeaea',
+      angle: options.angle ?? 90,
+      lines: options.lines ?? 5,
+      division: options.division ?? 1,
+      initialScale: options.initialScale ?? 1.2,
+      rootMargin: options.rootMargin ?? 80,
+      delay: options.delay ?? 0,
+    };
   }
 
-  initializeWipes() {
-    document.querySelectorAll('.wipe').forEach(target => {
+  _initializeWipes() {
+    const wipes = document.querySelectorAll('.wipe');
+
+    wipes.forEach(target => {
       const children = Array.from(target.children)
         .map(child => child.outerHTML)
         .join('');
-      target.innerHTML = `
-        <div class="wipe-item">${children}</div>
-        <div class="cover"></div>
+      const wipeItem = `
+      <div class="wipe-item">${children}</div>
+      <div class="cover"></div>
       `;
+      target.innerHTML = wipeItem;
     });
   }
 
-  getAnimationElements() {
+  _selectAnimationElements() {
     return {
       wipes: document.querySelectorAll('.wipe'),
       covers: document.querySelectorAll('.cover'),
@@ -45,221 +46,225 @@ class Wipes {
     };
   }
 
-  createAnimations(elements) {
-    elements.wipes.forEach((wipe, index) => {
-      const animationConfig = this.parseAnimationConfig(wipe);
-      this.createAnimation(
-        elements.covers[index],
-        elements.items[index],
-        animationConfig
+  _extractIntFromString(input, prefix) {
+    const numericPart = input.slice(prefix.length);
+    const parsedValue = parseInt(numericPart, 10);
+    return isNaN(parsedValue) ? null : parsedValue;
+  }
+
+  _getInt(item, word) {
+    return parseInt(item.replace(word, ''));
+  }
+
+  _getFloat(item, word) {
+    return parseFloat(item.replace(word, ''));
+  }
+
+  _determineAnimationType(classList) {
+    const parseAnimationType = (prefix, defaultConfig, configCreator) => {
+      const match = classList.find(item =>
+        new RegExp(`^${prefix}(\\d+)?$`).test(item)
       );
+
+      if (!match) return null;
+
+      const num = this._extractIntFromString(match, prefix) ?? defaultConfig;
+      return configCreator(num);
+    };
+
+    const degMatch = classList.find(item => {
+      return new RegExp(/deg$/).test(item);
     });
-  }
+    const angle = degMatch
+      ? this._getInt(degMatch, 'deg') + 90
+      : this.config.angle;
 
-  parseAnimationConfig(wipe) {
-    const classList = Array.from(wipe.classList);
-    const config = {
-      angle: this.parseAngle(classList),
-      rootMargin: this.parseRootMargin(classList),
-      delay: this.parseDelay(classList),
-      ...this.parseAnimationType(classList),
-    };
-    return config;
-  }
+    const rootMarginMatch = classList.find(item => {
+      return new RegExp(/root-margin/).test(item);
+    });
 
-  parseAngle(classList) {
-    const degMatch = classList.find(item => /deg$/.test(item));
-    // クラスで指定された角度をCSSの角度に変換
-    if (degMatch) {
-      const angle = parseInt(degMatch);
-      return (angle + 90) % 360; // 90度を加算して変換
-    }
-    return this.config.angle;
-  }
-
-  parseRootMargin(classList) {
-    const rootMarginMatch = classList.find(item => /root-margin/.test(item));
-    return rootMarginMatch
-      ? parseInt(rootMarginMatch.replace('root-margin', ''))
+    const rootMargin = rootMarginMatch
+      ? this._getInt(rootMarginMatch, 'root-margin')
       : this.config.rootMargin;
-  }
 
-  parseDelay(classList) {
-    const delayMatch = classList.find(item => /delay/.test(item));
-    return delayMatch
-      ? parseFloat(delayMatch.replace('delay', '')) * this.config.duration
+    const delayMatch = classList.find(item => {
+      return new RegExp(/delay/).test(item);
+    });
+
+    const delay = delayMatch
+      ? this._getFloat(delayMatch, 'delay') * this.config.duration
       : this.config.delay;
-  }
 
-  parseAnimationType(classList) {
-    const stripeMatch = classList.find(item => /^stripe\d*$/.test(item));
-    if (stripeMatch) {
-      const lines =
-        parseInt(stripeMatch.replace('stripe', '')) || this.config.lines;
-      return {
-        type: 'stripe',
-        lines,
-        step: 100 / lines,
-      };
-    }
+    const animationConfigs = [
+      {
+        prefix: 'stripe',
+        defaultConfig: this.config.lines,
+        configCreator: num => ({
+          type: 'stripe',
+          lines: num,
+          step: 100 / num,
+          angle: angle,
+          rootMargin,
+          delay,
+        }),
+      },
+      {
+        prefix: 'windmill',
+        defaultConfig: this.config.division,
+        configCreator: num => ({
+          type: 'windmill',
+          division: num,
+          rootMargin,
+          delay,
+        }),
+      },
+    ];
 
-    const windmillMatch = classList.find(item => /^windmill\d*$/.test(item));
-    if (windmillMatch) {
-      const division =
-        parseInt(windmillMatch.replace('windmill', '')) || this.config.division;
-      return {
-        type: 'windmill',
-        division,
-      };
-    }
-
-    return {
-      type: 'stripe',
-      lines: 1,
-      step: 100,
-    };
-  }
-
-  createAnimation(cover, item, config) {
-    const gradientProps =
-      config.type === 'stripe'
-        ? this.createStripeGradient(config)
-        : this.createWindmillGradient(config);
-
-    const timeline = gsap.timeline({ paused: true, delay: config.delay });
-
-    timeline
-      .set(item, {
-        opacity: 0,
-        scale: this.config.initialScale,
-      })
-      .set(cover, {
-        background: this.createGradientString(
-          config.type,
-          config.angle,
-          gradientProps.initial
-        ),
-      })
-      .to(cover, {
-        background: this.createGradientString(
-          config.type,
-          config.angle,
-          gradientProps.reveal
-        ),
-        duration: this.config.duration / 2,
-        ease: 'none',
-      })
-      .set(item, { opacity: 1 })
-      .to(cover, {
-        background: this.createGradientString(
-          config.type,
-          config.angle,
-          gradientProps.hide
-        ),
-        duration: this.config.duration / 2,
-        ease: 'none',
-      })
-      .to(
-        item,
-        {
-          scale: 1,
-          duration: this.config.duration / 2,
-          ease: 'power1.out',
-        },
-        '<'
+    const config = animationConfigs
+      .map(config =>
+        parseAnimationType(
+          config.prefix,
+          config.defaultConfig,
+          config.configCreator
+        )
       )
-      .set(cover, { display: 'none' });
+      .find(result => result !== null);
 
-    ScrollTrigger.create({
-      trigger: cover,
-      start: `top ${config.rootMargin}%`,
-      once: true,
-      onEnter: () => {
-        timeline.play();
+    return (
+      config ?? {
+        type: 'stripe',
+        lines: 1,
+        step: 100,
+        angle: angle,
+        rootMargin,
+        delay,
+      }
+    );
+  }
+
+  _createAnimationSequence(cover, item, props, animationType) {
+    const gradientProps =
+      animationType === 'stripe'
+        ? this._generateStripeGradientProps(props)
+        : this._generateWindmillGradientProps(props);
+
+    this.tl = gsap.timeline({
+      // 元のコードのコメントアウトされたdelayを復元
+      // delay: props.delay,
+      scrollTrigger: {
+        trigger: cover,
+        start: `top ${props.rootMargin}%`,
       },
     });
 
-    return timeline;
+    return () => {
+      this.tl
+        .to(cover, {
+          background: 'none',
+          duration: 0,
+          scrollTrigger: {
+            trigger: cover,
+            start: `top ${props.rootMargin}%`,
+          },
+        })
+        .to(item, {
+          opacity: 0,
+          scale: this.config.initialScale,
+          duration: 0,
+        })
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.initial})`,
+          duration: 0,
+        })
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.reveal})`,
+          duration: this.config.duration / 2,
+          ease: 'none',
+        })
+        .to(item, { opacity: 1, duration: 0 })
+        .to(cover, {
+          background: `${
+            animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
+          }(${gradientProps.hide} transparent 100%, transparent 100%)`,
+          duration: this.config.duration / 2,
+          ease: 'none',
+        })
+        .to(
+          item,
+          {
+            scale: 1,
+            duration: this.config.duration / 2,
+            ease: 'power1.out',
+          },
+          '<'
+        )
+        .to(cover, { display: 'none' });
+    };
   }
 
-  createGradientString(type, angle, props) {
-    if (type === 'stripe') {
-      return `linear-gradient(${angle}deg, ${props})`;
+  _generateStripeGradientProps(props) {
+    const stripeProps = {
+      initial: `${props.angle}deg, transparent 0%, transparent 0%`,
+      reveal: `${props.angle}deg, transparent 0%, transparent 0%`,
+      hide: `${props.angle}deg,`,
+    };
+
+    for (let j = 0; j < props.lines; j++) {
+      const start = props.step * j;
+      const end = props.step * (j + 1);
+
+      stripeProps.initial += `, ${this.config.coverColor} ${start}%, ${this.config.coverColor} ${start}%, transparent ${start}%, transparent ${end}%`;
+      stripeProps.reveal += `, ${this.config.coverColor} ${start}%, ${this.config.coverColor} ${end}%, transparent ${end}%, transparent ${end}%`;
+      stripeProps.hide += ` transparent ${start}%, transparent ${end}%, ${this.config.coverColor} ${end}%, ${this.config.coverColor} ${end}%,`;
     }
-    return `conic-gradient(${props})`;
+
+    return stripeProps;
   }
 
-  createStripeGradient(config) {
-    const { lines, step } = config;
-    return {
-      initial: this.createStripeSegments(
-        lines,
-        step,
-        (start, end) =>
-          `${this.config.coverColor} ${start}%, ${this.config.coverColor} ${start}%, transparent ${start}%, transparent ${end}%`
-      ),
-      reveal: this.createStripeSegments(
-        lines,
-        step,
-        (start, end) =>
-          `${this.config.coverColor} ${start}%, ${this.config.coverColor} ${end}%, transparent ${end}%, transparent ${end}%`
-      ),
-      hide: this.createStripeSegments(
-        lines,
-        step,
-        (start, end) =>
-          `transparent ${start}%, transparent ${end}%, ${this.config.coverColor} ${end}%, ${this.config.coverColor} ${end}%`
-      ),
+  _generateWindmillGradientProps(props) {
+    const SECTOR_ANGLE = 360 / props.division;
+    const windmillProps = {
+      initial: 'transparent 0deg, transparent 0deg',
+      reveal: 'transparent 0%, transparent 0%',
+      hide: '',
     };
+
+    for (let j = 0; j < props.division; j++) {
+      const start = SECTOR_ANGLE * j;
+      const end = SECTOR_ANGLE * (j + 1);
+
+      windmillProps.initial += `, ${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${start}deg, transparent ${start}deg, transparent ${end}deg`;
+      windmillProps.reveal += `, ${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${end}deg, transparent ${end}deg, transparent ${end}deg`;
+      windmillProps.hide += ` transparent ${start}deg, transparent ${end}deg, ${this.config.coverColor} ${end}deg, ${this.config.coverColor} ${end}deg,`;
+    }
+
+    return windmillProps;
   }
 
-  createStripeSegments(lines, step, segmentCreator) {
-    const segments = Array.from({ length: lines }, (_, i) => {
-      const start = step * i;
-      const end = step * (i + 1);
-      return segmentCreator(start, end);
+  init() {
+    this.elements.wipes.forEach((wipe, i) => {
+      const classList = Array.from(wipe.classList);
+      const props = this._determineAnimationType(classList);
+      const cover = this.elements.covers[i];
+      const item = this.elements.items[i];
+
+      const animationCreator = this._createAnimationSequence(
+        cover,
+        item,
+        props,
+        props.type
+      );
+
+      animationCreator();
     });
-    return segments.join(', ');
-  }
-
-  createWindmillGradient(config) {
-    const sectorAngle = 360 / config.division;
-    return {
-      initial: this.createWindmillSegments(
-        config.division,
-        sectorAngle,
-        (start, end) =>
-          `${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${start}deg, transparent ${start}deg, transparent ${end}deg`
-      ),
-      reveal: this.createWindmillSegments(
-        config.division,
-        sectorAngle,
-        (start, end) =>
-          `${this.config.coverColor} ${start}deg, ${this.config.coverColor} ${end}deg, transparent ${end}deg, transparent ${end}deg`
-      ),
-      hide: this.createWindmillSegments(
-        config.division,
-        sectorAngle,
-        (start, end) =>
-          `transparent ${start}deg, transparent ${end}deg, ${this.config.coverColor} ${end}deg, ${this.config.coverColor} ${end}deg`
-      ),
-    };
-  }
-
-  createWindmillSegments(division, sectorAngle, segmentCreator) {
-    const segments = Array.from({ length: division }, (_, i) => {
-      const start = sectorAngle * i;
-      const end = sectorAngle * (i + 1);
-      return segmentCreator(start, end);
-    });
-    return `transparent 0deg, transparent 0deg, ${segments.join(', ')}`;
   }
 }
 
 export default Wipes;
 
-new Wipes({
-  duration: 0.8,
-  coverColor: '#eaeaea',
-  // その他のオプション
-});
+// インスタンス作成
+new Wipes();
