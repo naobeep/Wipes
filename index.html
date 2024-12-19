@@ -10,43 +10,58 @@
   <body>
     <h1>Wipes</h1>
     <div class="description">
-      <h2>スクロールに連動してアイテムを表示するプラグイン</h2>
+      <p>
+        スクロールに連動してアイテムを表示するプラグイン<br />
+        HTMLタグのクラス属性にwipeと入れるだけで
+      </p>
       <p>GSAPを使用しています。</p>
     </div>
     <div class="box"></div>
     <div class="box"></div>
     <h2>default</h2>
     <div class="grid">
-      <div class="wipe box">
-        <figure><img src="./image/01.jpg" alt="" /></figure>
-      </div>
-      <div class="wipe box">
-        <div>
-          <h3>item</h3>
-          <p>
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
-            nulla magnam distinctio.
-          </p>
+      <div class="card">
+        <h3>wipe</h3>
+        <p>左から右にカバーが走り後ろからアイテムが出現します</p>
+        <div class="wipe box">
+          <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
-        <div>
-          <h3>item</h3>
-          <p>
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
-            nulla magnam distinctio.
-          </p>
+      </div>
+      <div class="card">
+        <h3>wipe</h3>
+        <p>
+          アイテムの種類や数は問いません。配下にあるアイテムは自動的にラップされます
+        </p>
+        <div class="wipe box delay">
+          <div>
+            <h3>item</h3>
+            <p>
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
+              nulla magnam distinctio.
+            </p>
+          </div>
+          <div>
+            <h3>item</h3>
+            <p>
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
+              nulla magnam distinctio.
+            </p>
+          </div>
         </div>
       </div>
     </div>
     <h2>stripe</h2>
     <div class="grid">
-      <div>
-        <h3>default</h3>
+      <div class="card">
+        <h3>stripe</h3>
+        <p>デフォルトでは5本のラインに分かれます</p>
         <div class="wipe box stripe">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
+      <div class="card">
         <h3>stripe10</h3>
+        <p>末尾の数字でラインの数を制御できます</p>
         <div class="wipe box stripe10">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
@@ -54,14 +69,16 @@
     </div>
     <h2>angle</h2>
     <div class="grid">
-      <div>
+      <div class="card">
         <h3>45deg</h3>
+        <p>カバーが走る角度を任意に設定できます。</p>
         <div class="wipe box 45deg">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
+      <div class="card">
         <h3>stripe 45deg</h3>
+        <p>ストライプでも同様です</p>
         <div class="wipe box 45deg stripe">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
@@ -69,30 +86,33 @@
     </div>
     <h2>windmill</h2>
     <div class="grid">
-      <div>
-        <h3>default</h3>
+      <div class="card">
+        <h3>windmill</h3>
+        <p>円を描くようにカバーが走ります</p>
         <div class="wipe box windmill">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
+      <div class="card">
         <h3>windmill3</h3>
+        <p>末尾に数字をいれると羽の数を増やせます</p>
         <div class="wipe box windmill3">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
     </div>
     <div>
-      <p>プロフィールなど円形の画像に効果的です</p>
       <div class="grid">
-        <div>
-          <h3>default</h3>
+        <div class="card">
+          <h3>windmill</h3>
+          <p>プロフィールなど円形の画像に効果的です</p>
           <div class="wipe box circle windmill">
             <figure><img src="./image/01.jpg" alt="" /></figure>
           </div>
         </div>
-        <div>
-          <h3>default</h3>
+        <div class="card">
+          <h3>windmill3</h3>
+          <p>プロフィールなど円形の画像に効果的です</p>
           <div class="wipe box circle windmill3">
             <figure><img src="./image/01.jpg" alt="" /></figure>
           </div>
@@ -100,34 +120,42 @@
       </div>
     </div>
     <h2>delay</h2>
+    <p>
+      アニメーション完了までの時間（初期設定0.6秒）✕末尾の数字の時間、発火のタイミングを遅らせます。
+    </p>
     <div class="grid">
-      <div>
+      <div class="card">
         <h3>default</h3>
+        <p>遅延無しで発火します</p>
         <div class="wipe box">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
-        <h3>delay0.5</h3>
-        <div class="wipe box delay0.5">
+      <div class="card">
+        <h3>delay.5</h3>
+        <p>小数点の0は省略可能です</p>
+        <div class="wipe box delay.5">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
-        <h3>delay1</h3>
+      <div class="card">
+        <h3>delay</h3>
+        <p>数字がない場合delay1と同じになります</p>
         <div class="wipe box delay1">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
-        <h3>delay.5 stripe</h3>
-        <div class="wipe box delay.5 stripe">
+      <div class="card">
+        <h3>delay1.5 stripe</h3>
+        <p>ストライプでも同様です</p>
+        <div class="wipe box delay1.5 stripe">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>
-      <div>
-        <h3>delay1 windmill</h3>
-        <div class="wipe box delay1 windmill">
+      <div class="card">
+        <h3>delay2 windmill</h3>
+        <p>ウインドミルでも同様です</p>
+        <div class="wipe box delay2 windmill">
           <figure><img src="./image/01.jpg" alt="" /></figure>
         </div>
       </div>

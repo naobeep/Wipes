@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
-class Wipes {
+class ImageRevealAnimation {
   constructor(options = {}) {
     this.config = this._initializeConfig(options);
     gsap.registerPlugin(ScrollTrigger);
@@ -92,7 +92,8 @@ class Wipes {
     });
 
     const delay = delayMatch
-      ? this._getFloat(delayMatch, 'delay') * this.config.duration
+      ? this._getFloat(delayMatch, 'delay') * this.config.duration ||
+        this.config.duration
       : this.config.delay;
 
     const animationConfigs = [
@@ -149,8 +150,7 @@ class Wipes {
         : this._generateWindmillGradientProps(props);
 
     this.tl = gsap.timeline({
-      // 元のコードのコメントアウトされたdelayを復元
-      // delay: props.delay,
+      delay: props.delay,
       scrollTrigger: {
         trigger: cover,
         start: `top ${props.rootMargin}%`,
@@ -159,14 +159,6 @@ class Wipes {
 
     return () => {
       this.tl
-        .to(cover, {
-          background: 'none',
-          duration: 0,
-          scrollTrigger: {
-            trigger: cover,
-            start: `top ${props.rootMargin}%`,
-          },
-        })
         .to(item, {
           opacity: 0,
           scale: this.config.initialScale,
@@ -259,12 +251,14 @@ class Wipes {
         props.type
       );
 
+      // 元のコードのコメントアウトされたイベントリスナーを維持
+      // wipe.addEventListener('click', animationCreator);
       animationCreator();
     });
   }
 }
 
-export default Wipes;
+export default ImageRevealAnimation;
 
 // インスタンス作成
-new Wipes();
+new ImageRevealAnimation();
