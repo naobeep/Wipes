@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "npx rimraf ./dist",
+    "postbuild": "npx rimraf ./dist/_animation.utils.html"
   },
   "devDependencies": {
     "vite": "^6.0.3"
   },
   "dependencies": {
-    "gsap": "^3.12.5"
+    "gsap": "^3.12.5",
+    "rimraf": "^6.0.1",
+    "terser": "^5.37.0"
   }
 }
