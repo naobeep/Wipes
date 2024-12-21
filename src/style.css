@@ -1,5 +1,5 @@
 body {
-  margin: 20px 60px;
+  margin: 60px;
 }
 
 .cover {
@@ -54,10 +54,10 @@ h3 {
 }
 
 .sample {
-  font-size: 2em;
   padding: 0 0.5em;
   display: inline-block;
   & pre {
+    font-size: 2em;
     padding: 0;
     & code {
       background-color: #ddd;

@@ -6,19 +6,19 @@ export class Wipes {
     this.config = this._initializeConfig(options);
     gsap.registerPlugin(ScrollTrigger);
     this._initializeWipes();
-    this.elements = this._selectAnimationElements();
+    this.wipes = document.querySelectorAll('.wipe');
     this.init();
   }
 
   _initializeConfig(options) {
     return {
-      duration: options.duration ?? 0.6,
+      duration: options.duration ?? 3,
       coverColor: options.coverColor ?? '#eaeaea',
       angle: options.angle ?? 90,
       lines: options.lines ?? 5,
       division: options.division ?? 1,
       initialScale: options.initialScale ?? 1.2,
-      rootMargin: options.rootMargin ?? 80,
+      rootMargin: options.rootMargin ?? 70,
       delay: options.delay ?? 0,
     };
   }
@@ -27,23 +27,13 @@ export class Wipes {
     const wipes = document.querySelectorAll('.wipe');
 
     wipes.forEach(target => {
-      const children = Array.from(target.children)
-        .map(child => child.outerHTML)
-        .join('');
+      const defaultItem = target.innerHTML;
       const wipeItem = `
-      <div class="wipe-item">${children}</div>
+      <div class="wipe-item">${defaultItem}</div>
       <div class="cover"></div>
       `;
       target.innerHTML = wipeItem;
     });
-  }
-
-  _selectAnimationElements() {
-    return {
-      wipes: document.querySelectorAll('.wipe'),
-      covers: document.querySelectorAll('.cover'),
-      items: document.querySelectorAll('.wipe-item'),
-    };
   }
 
   _extractIntFromString(input, prefix) {
@@ -160,7 +150,6 @@ export class Wipes {
     return () => {
       this.tl
         .to(item, {
-          opacity: 0,
           scale: this.config.initialScale,
           duration: 0,
         })
@@ -175,7 +164,7 @@ export class Wipes {
             animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
           }(${gradientProps.reveal})`,
           duration: this.config.duration / 2,
-          ease: 'none',
+          ease: 'linear',
         })
         .to(item, { opacity: 1, duration: 0 })
         .to(cover, {
@@ -183,7 +172,7 @@ export class Wipes {
             animationType === 'stripe' ? 'linear-gradient' : 'conic-gradient'
           }(${gradientProps.hide} transparent 100%, transparent 100%)`,
           duration: this.config.duration / 2,
-          ease: 'none',
+          ease: 'linear',
         })
         .to(
           item,
@@ -238,11 +227,11 @@ export class Wipes {
   }
 
   init() {
-    this.elements.wipes.forEach((wipe, i) => {
+    this.wipes.forEach((wipe, i) => {
+      const cover = wipe.querySelector('.cover');
+      const item = wipe.querySelector('.wipe-item');
       const classList = Array.from(wipe.classList);
       const props = this._determineAnimationType(classList);
-      const cover = this.elements.covers[i];
-      const item = this.elements.items[i];
 
       const animationCreator = this._createAnimationSequence(
         cover,
@@ -255,5 +244,3 @@ export class Wipes {
     });
   }
 }
-
-// export default Wipes;
