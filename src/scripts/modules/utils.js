@@ -5,6 +5,11 @@ export class StringParser {
     const parsedValue = parseInt(numericPart, 10);
     return isNaN(parsedValue) ? null : parsedValue;
   }
+  static extractFloat(input, prefix) {
+    const numericPart = input.slice(prefix.length);
+    const parsedValue = parent(numericPart, 10);
+    return isNaN(parsedValue) ? null : parsedValue;
+  }
 
   static getInt(item, word) {
     return item === word ? 1 : parseInt(item.replace(word, ''));
