@@ -1,3 +1,3 @@
-import { Wipes } from './wipes';
+import { Wipes } from './scripts/wipes';
 
 new Wipes();
