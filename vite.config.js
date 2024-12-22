@@ -1,33 +1,35 @@
 import { defineConfig } from 'vite';
+import { terser } from 'rollup-plugin-terser';
 
 process.env.BROWSER = 'chrome';
 
 export default defineConfig({
   root: 'src',
   build: {
+    // lib: {
+    //   entry: 'scripts/wipes.js',
+    //   name: 'Wipes',
+    //   fileName: 'wipes',
+    //   formats: ['es'],
+    // },
     rollupOptions: {
       output: {
-        entryFileNames: `assets/wipes.js`,
-        chunkFileNames: `assets/wipes.js`,
-        // assetFileNames: `assets/wipes.js`,
+        exports: 'named',
       },
+      plugins: [
+        terser({
+          format: {
+            beautify: false,
+          },
+          compress: true,
+          keep_classnames: /Wipes/, // 'Wipes'クラス名を維持
+        }),
+      ],
     },
     cssCodeSplit: true,
     outDir: '../dist',
     target: 'esnext',
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-      },
-      mangle: {
-        // keep_fnames: true,
-        // keep_fnames: /Wipes/,
-        keep_classnames: true,
-        // keep_classnames: /Wipes/,
-        // reserved: ['Wipes'],
-      },
-    },
+    minify: 'terser', // Minifyを有効化
   },
   base: './',
   server: {

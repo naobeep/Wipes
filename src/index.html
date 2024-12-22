@@ -19,13 +19,51 @@
       <div class="wipe delay1">
         <p>GSAPを使用しています。</p>
       </div>
-      <div class="sample wipe delay1.5">
-        <h2>Usage</h2>
-        <pre><code>&lt;div class="<strong>wipe</strong>"&gt;アイテム&lt;/div&gt;</code></pre>
-      </div>
-      <div class="download wipe delay2" style="margin-top: 30px">
+      <div class="download wipe delay1.5" style="margin-top: 30px">
         <h2>download</h2>
-        <p><a href="./public/wipes.js">wipe.js</a> （右クリックで保存）<br />2024.12.22</p>
+        <p>
+          <a href="./wipes.js">wipe.js</a> （右クリックで保存）<br />2024.12.22
+        </p>
+      </div>
+      <div class="sample wipe delay2">
+        <h2>Usage</h2>
+        <h3>main.js</h3>
+        <p>wipe.jsからWipeクラスをインポートしてインスタンス</p>
+        <blockquote>
+          <code>
+            import { Wipe } from './~path~/wipe.js';<br /><br />
+            new Wipe({<br />
+            duration: 0.6, //
+            エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが開く
+            <br />
+            coverColor: '#eaeaea', // カバーの色 <br />
+            angle: 0, // デフォルト, stripeの際の角度 <br />
+            lines: 5, // stripeを指定した際のデフォルトのライン本数 <br />
+            division: 1, // windmillを指定した際のデフォルトの羽の数 <br />
+            initialScale: 1.2, //
+            アイテムの初期倍率。1.2倍のサイズで出現し等倍まで縮小する <br />
+            rootMargin: 80, //
+            発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
+            <br />
+            delay: 0, // 遅延 <br />
+            });
+          </code>
+        </blockquote>
+        <blockquote>
+          <code>
+            // パラメータはすべて省略可 <br />
+            new Wipe();
+          </code>
+        </blockquote>
+        <h3>HTML</h3>
+        <p>モジュールとして読み込み、適用するタグにwipeのクラスを付与</p>
+        <blockquote>
+          <code>
+            &lt;script type="module"
+            src="./~path~/main.js"&gt;&lt;/script&gt;<br />
+            &lt;div class="<strong>wipe</strong>"&gt;アイテム&lt;/div&gt;
+          </code>
+        </blockquote>
       </div>
     </section>
     <!-- <div class="box"></div> -->
@@ -151,7 +189,7 @@
         </div>
         <div class="card">
           <h3>delay.5</h3>
-          <p>小数点の0は省略可能です</p>
+          <p>値が1未満の場合、0は省略可能です</p>
           <div class="wipe box delay.5">
             <figure><img src="./image/01.jpg" alt="" /></figure>
           </div>
@@ -163,7 +201,7 @@
             <figure><img src="./image/01.jpg" alt="" /></figure>
           </div>
         </div>
-        <div class="card">
+        <!-- <div class="card">
           <h3>delay1.5 stripe</h3>
           <p>ストライプでも同様です</p>
           <div class="wipe box delay1.5 stripe">
@@ -176,7 +214,7 @@
           <div class="wipe box delay2 windmill">
             <figure><img src="./image/01.jpg" alt="" /></figure>
           </div>
-        </div>
+        </div> -->
       </div>
     </section>
     <div class="box"></div>
