@@ -49,6 +49,6 @@ export class AnimationParameters {
       'delay',
       this.config.delay
     );
-    return value * this.config.duration || this.config.delay;
+    return value * this.config.effectDuration || this.config.delay;
   }
 }

@@ -1,12 +1,12 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import { GradientGenerator } from "./gradientGenerator";
+import { GradientGenerator } from './gradientGenerator';
 
 // animationSequence.js
 export class AnimationSequence {
   constructor(config) {
     this.config = config;
-    gsap.registerPlugin(ScrollTrigger)
+    gsap.registerPlugin(ScrollTrigger);
     this.gradientGenerator = new GradientGenerator(config);
   }
 
@@ -49,7 +49,7 @@ export class AnimationSequence {
   addInitialScale(timeline, item) {
     timeline.to(item, {
       scale: this.config.initialScale,
-      duration: 0,
+      effectDuration: 0,
     });
     return this;
   }
@@ -57,7 +57,7 @@ export class AnimationSequence {
   addInitialGradient(timeline, cover, type, props) {
     timeline.to(cover, {
       background: `${type}(${props.initial})`,
-      duration: 0,
+      effectDuration: 0,
     });
     return this;
   }
@@ -65,7 +65,7 @@ export class AnimationSequence {
   addRevealAnimation(timeline, cover, type, props) {
     timeline.to(cover, {
       background: `${type}(${props.reveal})`,
-      duration: this.config.duration / 2,
+      effectDuration: this.config.effectDuration / 2,
       ease: 'linear',
     });
     return this;
@@ -74,7 +74,7 @@ export class AnimationSequence {
   addItemReveal(timeline, item) {
     timeline.to(item, {
       opacity: 1,
-      duration: 0,
+      effectDuration: 0,
     });
     return this;
   }
@@ -82,7 +82,7 @@ export class AnimationSequence {
   addHideAnimation(timeline, cover, type, props) {
     timeline.to(cover, {
       background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
-      duration: this.config.duration / 2,
+      effectDuration: this.config.effectDuration / 2,
       ease: 'linear',
     });
     return this;
@@ -93,7 +93,7 @@ export class AnimationSequence {
       item,
       {
         scale: 1,
-        duration: this.config.duration / 2,
+        effectDuration: this.config.effectDuration / 2,
         ease: 'power1.out',
       },
       '<'
