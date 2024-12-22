@@ -2,7 +2,7 @@ body {
   margin: 60px;
 }
 
-.cover {
+/* .cover {
   position: absolute;
   top: 0;
   left: 0;
@@ -18,7 +18,7 @@ body {
   position: relative;
   overflow: hidden;
   width: fit-content;
-}
+} */
 
 .box {
   margin: 20px;
