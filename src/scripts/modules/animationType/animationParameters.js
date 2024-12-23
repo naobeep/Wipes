@@ -18,13 +18,13 @@ export class AnimationParameters {
       /deg$/,
       `${this.config.angle}deg`
     );
-    return (
+    const nakedValue =
       this.parser.extractIntNumberFromSuffix(
         angleDeg,
         'deg',
         this.config.angle
-      ) + 90
-    );
+      ) + 90;
+    return nakedValue === 180 ? -180 : nakedValue;
   }
 
   extractRootMargin() {
