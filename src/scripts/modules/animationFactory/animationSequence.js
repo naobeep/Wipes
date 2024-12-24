@@ -65,7 +65,7 @@ export class AnimationSequence {
   addRevealAnimation(timeline, cover, type, props) {
     timeline.to(cover, {
       background: `${type}(${props.reveal})`,
-      duration: this.config.effectDuration / 2,
+      duration: this.config.duration / 2,
       ease: 'linear',
     });
     return this;
@@ -82,7 +82,7 @@ export class AnimationSequence {
   addHideAnimation(timeline, cover, type, props) {
     timeline.to(cover, {
       background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
-      duration: this.config.effectDuration / 2,
+      duration: this.config.duration / 2,
       ease: 'linear',
     });
     return this;
@@ -93,7 +93,7 @@ export class AnimationSequence {
       item,
       {
         scale: 1,
-        duration: this.config.effectDuration / 2,
+        duration: this.config.duration / 2,
         ease: 'power1.out',
       },
       '<'

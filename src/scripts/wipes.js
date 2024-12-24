@@ -32,7 +32,7 @@ export class Wipes {
 .wipe {
   position: relative;
   overflow: hidden;
-  width: fit-content;
+  // width: fit-content;
 }
     `;
     style.innerHTML = styleProps;

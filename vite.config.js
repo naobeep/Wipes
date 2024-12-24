@@ -6,12 +6,12 @@ process.env.BROWSER = 'chrome';
 export default defineConfig({
   root: 'src',
   build: {
-    // lib: {
-    //   entry: 'scripts/wipes.js',
-    //   name: 'Wipes',
-    //   fileName: 'wipes',
-    //   formats: ['es'],
-    // },
+    lib: {
+      entry: 'scripts/wipes.js',
+      name: 'Wipes',
+      fileName: 'wipes',
+      formats: ['es'],
+    },
     rollupOptions: {
       output: {
         exports: 'named',

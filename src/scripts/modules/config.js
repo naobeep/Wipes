@@ -2,7 +2,7 @@
 export class WipeConfigManager {
   static getDefaultConfig() {
     return {
-      effectDuration: 0.6, //  エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが開く
+      duration: 0.6, //  エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが開く
       coverColor: '#eaeaea', //  カバーの色
       angle: 0, //  デフォルト, stripeの際の角度
       lines: 5, //  stripeを指定した際のデフォルトのライン本数
