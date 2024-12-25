@@ -5,17 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "prebuild": "npx rimraf ./dist",
-    "postbuild": "npx rimraf ./dist/_animation.utils.html"
+    "build": "npm run build:lib && npm run build:app",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "build:app": "vite build --config vite.app.config.js",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "vite": "^6.0.5"
   },
   "dependencies": {
     "gsap": "^3.12.5",
-    "rimraf": "^6.0.1",
     "rollup-plugin-terser": "^7.0.2",
     "terser": "^5.37.0"
   }

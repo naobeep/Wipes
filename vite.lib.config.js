@@ -5,7 +5,10 @@ process.env.BROWSER = 'chrome';
 
 export default defineConfig({
   root: 'src',
+  publicDir:false,
   build: {
+    outDir: '../dist/lib',
+    emptyOutDir: true,
     lib: {
       entry: 'scripts/wipes.js',
       name: 'Wipes',
@@ -27,7 +30,6 @@ export default defineConfig({
       ],
     },
     cssCodeSplit: true,
-    outDir: '../dist',
     target: 'esnext',
     minify: 'terser', // Minifyを有効化
   },
