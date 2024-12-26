@@ -10,6 +10,7 @@ export class AnimationParameters {
       angle: this.extractAngle(),
       rootMargin: this.extractRootMargin(),
       delay: this.extractDelay(),
+      duration: this.extractDuration(),
     };
   }
 
@@ -50,5 +51,19 @@ export class AnimationParameters {
       this.config.delay
     );
     return value * this.config.duration || this.config.delay;
+  }
+
+  extractDuration() {
+    const duration = this.parser.extractPattern(
+      /duration/,
+      `${this.config.duration}duration`
+    );
+    const value = this.parser.extractFloatNumberFromSuffix(
+      duration,
+      'duration',
+      this.config.duration
+    );
+    const adjustedValue = value === this.config.duration ? 1 : value;
+    return adjustedValue * this.config.duration || this.config.duration;
   }
 }

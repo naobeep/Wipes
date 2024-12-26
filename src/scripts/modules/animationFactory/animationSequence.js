@@ -27,11 +27,18 @@ export class AnimationSequence {
           timeline,
           elements.cover,
           gradientType,
-          gradientProps
+          gradientProps,
+          props.duration
         )
         .addItemReveal(timeline, elements.item)
-        .addHideAnimation(timeline, elements.cover, gradientType, gradientProps)
-        .addScaleAnimation(timeline, elements.item)
+        .addHideAnimation(
+          timeline,
+          elements.cover,
+          gradientType,
+          gradientProps,
+          props.duration
+        )
+        .addScaleAnimation(timeline, elements.item, props.duration)
         .addFinalHide(timeline, elements.cover);
     };
   }
@@ -62,10 +69,10 @@ export class AnimationSequence {
     return this;
   }
 
-  addRevealAnimation(timeline, cover, type, props) {
+  addRevealAnimation(timeline, cover, type, props, duration) {
     timeline.to(cover, {
       background: `${type}(${props.reveal})`,
-      duration: this.config.duration / 2,
+      duration: duration / 2,
       ease: 'linear',
     });
     return this;
@@ -79,21 +86,21 @@ export class AnimationSequence {
     return this;
   }
 
-  addHideAnimation(timeline, cover, type, props) {
+  addHideAnimation(timeline, cover, type, props, duration) {
     timeline.to(cover, {
       background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
-      duration: this.config.duration / 2,
+      duration: duration / 2,
       ease: 'linear',
     });
     return this;
   }
 
-  addScaleAnimation(timeline, item) {
+  addScaleAnimation(timeline, item, duration) {
     timeline.to(
       item,
       {
         scale: 1,
-        duration: this.config.duration / 2,
+        duration: duration / 2,
         ease: 'power1.out',
       },
       '<'

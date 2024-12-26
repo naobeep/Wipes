@@ -1,8 +1,6 @@
 import { defineConfig } from 'vite';
 import { terser } from 'rollup-plugin-terser';
 
-process.env.BROWSER = 'chrome';
-
 export default defineConfig({
   root: 'src',
   publicDir:false,

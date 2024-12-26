@@ -88,7 +88,6 @@
           </blockquote>
         </div>
       </section>
-      <!-- <div class="box"></div> -->
       <section class="default">
         <h2>default</h2>
         <div class="grid">
@@ -219,26 +218,69 @@
           <div class="card">
             <h3>delay</h3>
             <p>数字がない場合delay1と同じになります</p>
-            <div class="wipe box delay1">
+            <div class="wipe box delay">
               <figure><img src="./image/01.jpg" alt="" /></figure>
             </div>
           </div>
-          <!-- <div class="card">
-          <h3>delay1.5 stripe</h3>
-          <p>ストライプでも同様です</p>
-          <div class="wipe box delay1.5 stripe">
-            <figure><img src="./image/01.jpg" alt="" /></figure>
-          </div>
-        </div>
-        <div class="card">
-          <h3>delay2 windmill</h3>
-          <p>ウインドミルでも同様です</p>
-          <div class="wipe box delay2 windmill">
-            <figure><img src="./image/01.jpg" alt="" /></figure>
-          </div>
-        </div> -->
         </div>
       </section>
+      <section class="duration">
+        <h2>duration</h2>
+        <p>
+          アニメーション完了までの時間（初期設定0.6秒）を末尾の数字の倍率に変更します。<br />小数点以下の数値も設定できます
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>default</h3>
+            <p>数字がない場合インスタンスの際に設定した時間（初期設定0.6秒）で完了します</p>
+            <div class="wipe box duration">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+          <div class="card">
+            <h3>duration.5</h3>
+            <p>値が1未満の場合、（初期設定0.6秒）より短くなります</p>
+            <div class="wipe box duration.5">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+          <div class="card">
+            <h3>duration5</h3>
+            <p>数字で指定した倍率だけ完了までの時間が長くなります</p>
+            <div class="wipe box duration5">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="root-margin">
+        <h2>root-margin</h2>
+        <p>発火位置を画面の上部からのパーセンテージで指定します</p>
+        <div class="grid">
+          <div class="card">
+            <h3>default</h3>
+            <p>要素が画面の上から80%の位置まで来たら発火します</p>
+            <div class="wipe box">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+          <div class="card">
+            <h3>root-margin50</h3>
+            <p>要素が画面の上から50%の位置まで来たら発火します</p>
+            <div class="wipe box root-margin50">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+          <div class="card">
+            <h3>root-margin20</h3>
+            <p>要素が画面の上から20%の位置まで来たら発火します</p>
+            <div class="wipe box root-margin20">
+              <figure><img src="./image/01.jpg" alt="" /></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="box"></div>
       <div class="box"></div>
     </div>
     <script type="module" src="/main.js"></script>
