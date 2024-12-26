@@ -5,7 +5,7 @@ process.env.BROWSER = 'chrome';
 export default defineConfig({
   root: 'src',
   build: {
-    outDir: '../dist',
+    outDir: '../dist/app',
     emptyOutDir: true,
     rollupOptions: {},
     cssCodeSplit: true,
