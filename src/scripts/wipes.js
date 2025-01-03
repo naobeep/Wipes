@@ -1,3 +1,10 @@
+/*!
+ * Wipes 1.0.0
+ * https://github.com/naobeep/Wipes
+ *
+ * @author: naobeep
+ */
+
 import { WipeConfigManager } from './modules/config';
 import { AnimationTypeParser } from './modules/animationType/animationTypeParser';
 import { AnimationSequence } from './modules/animationFactory/animationSequence';
@@ -32,7 +39,8 @@ export class Wipes {
 .wipe {
   position: relative;
   overflow: hidden;
-  // width: fit-content;
+  width: fit-content;
+  height: fit-content;
 }
     `;
     style.innerHTML = styleProps;

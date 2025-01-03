@@ -24,6 +24,7 @@ body {
   margin: 20px;
   width: 300px;
   height: 300px;
+  box-sizing: content-box;
 }
 
 .circle {
@@ -33,6 +34,7 @@ body {
 figure {
   margin: 0;
   padding: 0;
+  height: 300px;
 }
 
 .card {
@@ -65,6 +67,7 @@ section {
     /* background-color: #ddd; */
     padding: 0.5em;
     margin: 0 0 20px;
+    word-wrap: break-word;
     & strong {
       font-size: 1.2em;
     }
@@ -76,18 +79,19 @@ section {
 }
 
 @media only screen and (min-width: 700px) {
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .container {
-    width: 100%;
-  }
+}
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-@media only screen and (min-width: 960px) {
+@media only screen and (min-width: 1368px) {
   .container {
-    width: 960px;
+    width: 1368px;
     margin: 0 auto;
   }
   .grid {
