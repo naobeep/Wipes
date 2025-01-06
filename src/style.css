@@ -61,7 +61,7 @@ section {
   & blockquote {
     background-color: #eee;
     padding: 10px 20px;
-    /* font-size: 1.2em; */
+    font-size: 1.2em;
   }
   & code {
     /* background-color: #ddd; */
