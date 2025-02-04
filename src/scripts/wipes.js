@@ -44,7 +44,7 @@ export class Wipes {
     overflow: hidden;
     width: fit-content;
     height: fit-content;
-  display: inline-block;
+    display: inline-block;
 }
 
     `;
