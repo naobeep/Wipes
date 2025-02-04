@@ -1,5 +1,5 @@
 /*!
- * Wipes 1.0.0
+ * Wipes 1.0.1
  * https://github.com/naobeep/Wipes
  *
  * @author: naobeep
@@ -36,12 +36,17 @@ export class Wipes {
   opacity: 0;
 }
 
-.wipe {
-  position: relative;
-  overflow: hidden;
-  width: fit-content;
-  height: fit-content;
+// .wipe {
+//   }
+
+  .wipe-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: fit-content;
+    height: fit-content;
+  display: inline-block;
 }
+
     `;
     style.innerHTML = styleProps;
     head.append(style);
@@ -51,8 +56,10 @@ export class Wipes {
     wipes.forEach(target => {
       const defaultItem = target.innerHTML;
       const wipeChildNodes = `
-      <div class="wipe-item">${defaultItem}</div>
-      <div class="cover"></div>
+      <div class="wipe-wrapper">
+        <div class="wipe-item">${defaultItem}</div>
+        <div class="cover"></div>
+      </div>
       `;
       target.innerHTML = wipeChildNodes;
     });

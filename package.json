@@ -11,10 +11,10 @@
     "preview": "vite preview --config vite.app.config.js"
   },
   "devDependencies": {
-    "vite": "^6.0.6"
+    "vite": "^6.0.11"
   },
   "dependencies": {
-    "gsap": "^3.12.5",
+    "gsap": "^3.12.7",
     "rollup-plugin-terser": "^7.0.2",
     "terser": "^5.37.0"
   }
