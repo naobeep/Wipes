@@ -22,19 +22,29 @@ body {
 
 .box {
   margin: 20px;
-  width: 300px;
+  width: 500px;
   height: 300px;
   box-sizing: content-box;
 }
 
 .circle {
   border-radius: 50%;
+  overflow: hidden;
+  width: fit-content;
+  /* text-align: center; */
+  background-color: lightcyan;
 }
 
 figure {
   margin: 0;
   padding: 0;
   height: 300px;
+}
+
+.circle figure {
+  width: 300px;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .card {
