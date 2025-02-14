@@ -31,8 +31,6 @@ body {
   border-radius: 50%;
   overflow: hidden;
   width: fit-content;
-  /* text-align: center; */
-  background-color: lightcyan;
 }
 
 figure {
@@ -42,8 +40,6 @@ figure {
 }
 
 .circle figure {
-  /* width: 500px; */
-  /* border-radius: 50%; */
   overflow: hidden;
 }
 
