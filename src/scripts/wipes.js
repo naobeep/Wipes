@@ -1,5 +1,5 @@
 /*!
- * Wipes 1.0.1
+ * Wipes 1.1.0
  * https://github.com/naobeep/Wipes
  *
  * @author: naobeep
