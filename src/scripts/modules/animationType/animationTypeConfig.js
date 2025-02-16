@@ -23,6 +23,13 @@ export class AnimationType {
     });
   }
 
+  static ripple(params) {
+    return new AnimationType({
+      type: 'ripple',
+      ...params,
+    });
+  }
+
   static default(params) {
     return new AnimationType({
       type: 'stripe',
