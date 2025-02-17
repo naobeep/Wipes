@@ -87,26 +87,11 @@ export class AnimationSequence {
   }
 
   addHideAnimation(timeline, cover, type, props, duration) {
-    if (type === 'radial-gradient') {
-      // First set the initial hide state
-      timeline.to(cover, {
-        background: `${type}(${props.hideFrom})`,
-        duration: 0,
-      });
-      // Then animate to the final hide state
-      timeline.to(cover, {
-        background: `${type}(${props.hideTo})`,
-        duration: duration / 2,
-        ease: 'linear',
-      });
-    } else {
-      // Original animation for other types
-      timeline.to(cover, {
-        background: `${type}(${props.hide})`,
-        duration: duration / 2,
-        ease: 'linear',
-      });
-    }
+    timeline.to(cover, {
+      background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
+      duration: duration / 2,
+      ease: 'linear',
+    });
     return this;
   }
 

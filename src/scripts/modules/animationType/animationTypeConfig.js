@@ -1,5 +1,3 @@
-
-
 export class AnimationType {
   constructor(type, params) {
     this.type = type;
@@ -19,13 +17,6 @@ export class AnimationType {
     return new AnimationType({
       type: 'windmill',
       division: num,
-      ...params,
-    });
-  }
-
-  static ripple(params) {
-    return new AnimationType({
-      type: 'ripple',
       ...params,
     });
   }
