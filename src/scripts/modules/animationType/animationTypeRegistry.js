@@ -21,7 +21,9 @@ export class AnimationTypeRegistry {
       },
       ripple: {
         prefix: 'ripple',
-        creator: (_, params) => AnimationType.ripple(params),
+        defaultConfig: this.config.rings,
+        creator: (num, params) =>
+          AnimationType.ripple({ ...params, rings: num }),
       },
     };
   }

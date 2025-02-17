@@ -112,36 +112,60 @@ class RippleGradient extends BaseGradient {
   generate(props) {
     const gradientProps = this.createInitialProps();
     const { coverColor } = this.config;
+    const rings = props.rings || 1; // Get rings from props or default to 1
 
-    gradientProps.initial = `circle at center,
-      ${coverColor} 0%,
-      ${coverColor} 0%,
-      transparent 0%,
-      transparent 100%`;
+    // Calculate percentage steps for each ring
+    const step = 100 / rings;
 
-    gradientProps.reveal = `circle at center,
-      ${coverColor} 0%,
-      ${coverColor} 100%,
-      transparent 100%,
-      transparent 100%`;
+    // Initial state - all rings are collapsed to 0%
+    let initialGradient = 'circle at center';
+    for (let i = 0; i < rings; i++) {
+      const start = step * i;
+      initialGradient += `,
+      ${coverColor} ${start}%,
+      ${coverColor} ${start}%,
+      transparent ${start}%,
+      transparent ${start + step}%`;
+    }
 
-    gradientProps.hideFrom = `circle at center,
-      transparent 0%,
-      transparent 0%,
-      ${coverColor} 0%,
-      ${coverColor} 100%`;
+    // Revealed state - all rings are expanded
+    let revealGradient = 'circle at center';
+    for (let i = 0; i < rings; i++) {
+      const start = step * i;
+      revealGradient += `,
+      ${coverColor} ${start}%,
+      ${coverColor} ${start + step}%,
+      transparent ${start + step}%,
+      transparent ${start + step}%`;
+    }
 
-    gradientProps.hideTo = `circle at center,
-      transparent 0%,
-      transparent 100%,
-      ${coverColor} 100%,
-      ${coverColor} 100%`;
+    // Hide animation start state
+    let hideFromGradient = 'circle at center';
+    for (let i = 0; i < rings; i++) {
+      const start = step * i;
+      hideFromGradient += `,
+      transparent ${start}%,
+      transparent ${start}%,
+      ${coverColor} ${start}%,
+      ${coverColor} ${start + step}%`;
+    }
+
+    // Hide animation end state
+    let hideToGradient = 'circle at center';
+    for (let i = 0; i < rings; i++) {
+      const start = step * i;
+      hideToGradient += `,
+      transparent ${start}%,
+      transparent ${start + step}%,
+      ${coverColor} ${start + step}%,
+      ${coverColor} ${start + step}%`;
+    }
 
     return {
-      initial: this.formatGradient(gradientProps.initial),
-      reveal: this.formatGradient(gradientProps.reveal),
-      hideFrom: this.formatGradient(gradientProps.hideFrom),
-      hideTo: this.formatGradient(gradientProps.hideTo),
+      initial: this.formatGradient(initialGradient),
+      reveal: this.formatGradient(revealGradient),
+      hideFrom: this.formatGradient(hideFromGradient),
+      hideTo: this.formatGradient(hideToGradient),
     };
   }
 }

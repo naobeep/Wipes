@@ -10,6 +10,7 @@ export class WipeConfigManager {
       initialScale: 1.2, //  アイテムの初期倍率。1.2倍のサイズで出現し等倍に縮小する
       rootMargin: 80, //  発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
       delay: 0, //  遅延
+      rings: 1, //  rippleの際のデフォルトのリング数
     };
   }
 

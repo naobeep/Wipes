@@ -24,6 +24,7 @@ export class AnimationType {
   static ripple(params) {
     return new AnimationType({
       type: 'ripple',
+      rings: params.rings || 1,
       ...params,
     });
   }
