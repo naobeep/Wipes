@@ -24,7 +24,7 @@
           <h2>download</h2>
           <p>
             <a href="./wipes.js">wipe.js</a>
-            （右クリックで保存）<br />2025.01.03
+            （右クリックで保存）<br />2025.02.17
           </p>
         </div>
         <div class="usage wipe delay2">
@@ -35,20 +35,20 @@
             <code>
               import { Wipe } from './~path~/wipe.js';<br /><br />
               new Wipe({<br />
-              &nbsp;&nbsp;duration: 0.6,
-              <span class="comment"
-                >//
-                エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが開く</span
-              >
-              <br />
+              &nbsp;&nbsp;coverColor: '#eaeaea',
+              <span class="comment">// カバーの色</span> <br />
               &nbsp;&nbsp;rootMargin: 80,
               <span class="comment"
                 >//
                 発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する</span
               ><br />
+              &nbsp;&nbsp;duration: 0.6,
+              <span class="comment"
+                >//
+                エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが除かれる</span
+              >
+              <br />
               &nbsp;&nbsp;delay: 0, <span class="comment">// 遅延</span> <br />
-              &nbsp;&nbsp;coverColor: '#eaeaea',
-              <span class="comment">// カバーの色</span> <br />
               &nbsp;&nbsp;initialScale: 1.2,
               <span class="comment"
                 >//
@@ -60,12 +60,17 @@
               <br />
               &nbsp;&nbsp;lines: 5,
               <span class="comment"
-                >// stripeを指定した際のデフォルトのライン本数</span
+                >// stripeを指定した際のデフォルトのストライプ本数</span
               >
               <br />
               &nbsp;&nbsp;division: 1,
               <span class="comment"
-                >// windmillを指定した際のデフォルトの羽の数</span
+                >// windmillを指定した際のデフォルトの扇の数</span
+              >
+              <br />
+              &nbsp;&nbsp;rings: 1,
+              <span class="comment"
+                >// rippleの際のデフォルトのリング数</span
               >
               <br />
               });
@@ -103,7 +108,7 @@
             <p>
               配下にあるアイテムは自動的にラップされるので種類や数は問いません
             </p>
-            <div class="wipe box" style="width: 300px;">
+            <div class="wipe box" style="width: 300px">
               <div>
                 <h3>item</h3>
                 <p>
@@ -251,7 +256,9 @@
         <div class="grid">
           <div class="card">
             <h3>default</h3>
-            <p>数字がない場合インスタンスの際に設定した時間（初期設定0.6秒）で完了します</p>
+            <p>
+              数字がない場合インスタンスの際に設定した時間（初期設定0.6秒）で完了します
+            </p>
             <div class="wipe box duration">
               <figure><img src="./image/01.jpg" alt="" /></figure>
             </div>
