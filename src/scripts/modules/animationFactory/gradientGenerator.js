@@ -10,15 +10,18 @@ export class GradientGenerator {
         return new StripeGradient(this.config).generate(props);
       case 'windmill':
         return new WindmillGradient(this.config).generate(props);
-      // case 'spiral':
-      //   return new SpiralGradient(this.config).generate(props);
+      case 'ripple':
+        return new RippleGradient(this.config).generate(props);
       default:
         return new StripeGradient(this.config).generate(props);
     }
   }
 
   getGradientType(type) {
-    return type === 'stripe' ? 'linear-gradient' : 'conic-gradient';
+    if (type === 'stripe') return 'linear-gradient';
+    if (type === 'ripple') return 'radial-gradient';
+    if (type === 'windmill') return 'conic-gradient';
+    return 'linear-gradient';
   }
 }
 
@@ -101,6 +104,44 @@ class WindmillGradient extends BaseGradient {
       initial: `, ${coverColor} ${start}deg, ${coverColor} ${start}deg, transparent ${start}deg, transparent ${end}deg`,
       reveal: `, ${coverColor} ${start}deg, ${coverColor} ${end}deg, transparent ${end}deg, transparent ${end}deg`,
       hide: ` transparent ${start}deg, transparent ${end}deg, ${coverColor} ${end}deg, ${coverColor} ${end}deg,`,
+    };
+  }
+}
+
+class RippleGradient extends BaseGradient {
+  generate(props) {
+    const gradientProps = this.createInitialProps();
+    const { coverColor } = this.config;
+
+    gradientProps.initial = `circle at center,
+      ${coverColor} 0%,
+      ${coverColor} 0%,
+      transparent 0%,
+      transparent 100%`;
+
+    gradientProps.reveal = `circle at center,
+      ${coverColor} 0%,
+      ${coverColor} 100%,
+      transparent 100%,
+      transparent 100%`;
+
+    gradientProps.hideFrom = `circle at center,
+      transparent 0%,
+      transparent 0%,
+      ${coverColor} 0%,
+      ${coverColor} 100%`;
+
+    gradientProps.hideTo = `circle at center,
+      transparent 0%,
+      transparent 100%,
+      ${coverColor} 100%,
+      ${coverColor} 100%`;
+
+    return {
+      initial: this.formatGradient(gradientProps.initial),
+      reveal: this.formatGradient(gradientProps.reveal),
+      hideFrom: this.formatGradient(gradientProps.hideFrom),
+      hideTo: this.formatGradient(gradientProps.hideTo),
     };
   }
 }
