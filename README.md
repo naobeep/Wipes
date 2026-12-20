@@ -2,7 +2,7 @@
 
 スクロールに連動して、要素をワイプで表示するプラグインです。HTML のクラスに `wipe` と書くだけで使えます。
 
-デモ：https://wipes.vercel.app/
+デモ：[wipes.vercel.app](https://wipes.vercel.app/)
 
 [animation.utils](https://github.com/naobeep/animation_utils_gsap) からワイプ機能だけを切り出したものです（2.0.0 は animation.utils 7.7.0 のワイプに相当）。
 
