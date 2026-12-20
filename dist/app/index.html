@@ -1,314 +1,650 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wipes</title>
-    <script type="module" crossorigin src="./assets/index-BgCIhWEF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-h4buZzRl.css">
+    <title>Wipes</title>
+    <meta name="description" content="クラスに wipe と書くだけで、スクロールに合わせて要素をワイプで表示する JavaScript プラグイン" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;900&display=swap" />
+    <!-- particles の butterfly で使う画像を先に読み込んでおく -->
+    <link rel="preload" as="image" href="./images/butterfly-blue.svg" />
+    <link rel="preload" as="image" href="./images/butterfly-yellow.svg" />
+    <script type="module" crossorigin src="./assets/index-Cbblxgo2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXoxl_C7.css">
   </head>
   <body>
-    <div class="container">
-      <header class="wipe center"><h1>Wipes</h1></header>
-      <section class="description">
-        <div class="wipe delay.5">
-          <p>
-            スクロールに連動してアイテムを表示するプラグイン<br />
-            HTMLタグのクラス属性にwipeと入れるだけでワイプアニメーションを実装できます
-          </p>
+    <header class="site">
+      <a class="name" href="#top">Wipes</a>
+      <nav aria-label="ページ内">
+        <a href="#usage">使い方</a>
+        <a href="#shapes">カバーの形</a>
+        <a href="#particles">パーティクル</a>
+        <a href="#timing">タイミング</a>
+        <a href="#control">操作</a>
+        <a href="#settings">設定</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="intro">
+          <h1>wipe と書くだけで、写真がひらく</h1>
+          <p>Wipes は、スクロールに合わせて要素をワイプで表示するプラグインです。クラスを選んで試してください。</p>
         </div>
-        <div class="wipe delay1">
-          <p>GSAPを使用しています。</p>
-        </div>
-        <div class="download wipe delay1.5" style="margin-top: 30px">
-          <h2>download</h2>
-          <p>
-            <a href="./wipes.js">wipe.js</a>
-            （右クリックで保存）<br />2025.02.17
-          </p>
-        </div>
-        <div class="usage wipe delay2">
-          <h2>Usage</h2>
-          <h3>main.js</h3>
-          <p>wipe.jsからWipeクラスをインポートしてインスタンス</p>
-          <blockquote>
-            <code>
-              import { Wipe } from './~path~/wipe.js';<br /><br />
-              new Wipe({<br />
-              &nbsp;&nbsp;coverColor: '#eaeaea',
-              <span class="comment">// カバーの色</span> <br />
-              &nbsp;&nbsp;rootMargin: 80,
-              <span class="comment"
-                >//
-                発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する</span
-              ><br />
-              &nbsp;&nbsp;duration: 0.6,
-              <span class="comment"
-                >//
-                エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが除かれる</span
-              >
-              <br />
-              &nbsp;&nbsp;delay: 0, <span class="comment">// 遅延</span> <br />
-              &nbsp;&nbsp;initialScale: 1.2,
-              <span class="comment"
-                >//
-                アイテムの初期倍率。1.2倍のサイズで出現し等倍まで縮小する</span
-              >
-              <br />
-              &nbsp;&nbsp;angle: 0,
-              <span class="comment">// デフォルト, stripeの際の角度</span>
-              <br />
-              &nbsp;&nbsp;lines: 5,
-              <span class="comment"
-                >// stripeを指定した際のデフォルトのストライプ本数</span
-              >
-              <br />
-              &nbsp;&nbsp;division: 1,
-              <span class="comment"
-                >// windmillを指定した際のデフォルトの扇の数</span
-              >
-              <br />
-              &nbsp;&nbsp;rings: 1,
-              <span class="comment"
-                >// rippleの際のデフォルトのリング数</span
-              >
-              <br />
-              });
-            </code>
-          </blockquote>
-          <blockquote>
-            <code>
-              // パラメータはすべて省略可 <br />
-              new Wipe();
-            </code>
-          </blockquote>
-          <h3>HTML</h3>
-          <p>モジュールとして読み込み、適用するタグにwipeのクラスを付与</p>
-          <blockquote>
-            <code>
-              &lt;script type="module"
-              src="./~path~/main.js"&gt;&lt;/script&gt;<br />
-              &lt;div class="<strong>wipe</strong>"&gt;アイテム&lt;/div&gt;
-            </code>
-          </blockquote>
-        </div>
-      </section>
-      <section class="default">
-        <h2>default</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>wipe</h3>
-            <p>左から右にカバーが走り後ろからアイテムが出現します</p>
-            <div class="wipe box">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
+        <div class="stage" id="stage"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+        <form class="panel" id="panel">
+          <fieldset>
+            <legend>種類</legend>
+            <div class="chips">
+              <label><input type="radio" name="type" value="" /><span>なし</span></label>
+              <label><input type="radio" name="type" value="stripe" /><span>stripe</span></label>
+              <label><input type="radio" name="type" value="windmill" /><span>windmill</span></label>
+              <label><input type="radio" name="type" value="ripple" /><span>ripple</span></label>
+              <label><input type="radio" name="type" value="sakura" checked /><span>sakura 桜</span></label>
+              <label><input type="radio" name="type" value="icho" /><span>icho 銀杏</span></label>
+              <label><input type="radio" name="type" value="momiji" /><span>momiji 紅葉</span></label>
+              <label><input type="radio" name="type" value="chidori" /><span>chidori 千鳥</span></label>
+              <label><input type="radio" name="type" value="gyogun" /><span>gyogun 魚群</span></label>
+              <label><input type="radio" name="type" value="bara" /><span>bara 薔薇</span></label>
+              <label><input type="radio" name="type" value="yuri" /><span>yuri 百合</span></label>
+              <label><input type="radio" name="type" value="himawari" /><span>himawari 向日葵</span></label>
+              <label><input type="radio" name="type" value="yuki" /><span>yuki 雪</span></label>
+              <label><input type="radio" name="type" value="donguri" /><span>donguri どんぐり</span></label>
+              <label><input type="radio" name="type" value="temari" /><span>temari 手まり</span></label>
+              <label><input type="radio" name="type" value="kaeru" /><span>kaeru カエル</span></label>
+              <label><input type="radio" name="type" value="season" /><span>season 季節</span></label>
             </div>
+          </fieldset>
+          <div class="sliders">
+            <label id="count-field">数 <output id="count-value"></output><input type="range" id="count" min="1" max="20" value="5" /></label>
+            <label id="angle-field">角度 <output id="angle-value"></output><input type="range" id="angle" min="-180" max="180" step="15" value="0" /></label>
+            <label>所要時間 <output id="speed-value"></output><input type="range" id="speed" min="0.5" max="3" step="0.5" value="1" /></label>
           </div>
-          <div class="card">
-            <h3>wipe</h3>
-            <p>
-              配下にあるアイテムは自動的にラップされるので種類や数は問いません
-            </p>
-            <div class="wipe box" style="width: 300px">
-              <div>
-                <h3>item</h3>
-                <p>
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                  Natus nulla magnam distinctio.
-                </p>
+          <div class="result">
+            <code id="result" aria-live="polite">&lt;div class="wipe sakura"&gt;</code>
+            <button type="button" id="copy">コピー</button>
+            <button type="submit" class="primary">再生</button>
+          </div>
+          <p class="reduced">お使いの端末が「視差効果を減らす」設定のため、どの種類もフェードで表示しています。</p>
+        </form>
+      </section>
+
+      <section class="band usage" id="usage">
+        <header>
+          <h2>3 つ書けば動きます</h2>
+          <p>GSAP 3 は含まれていないので、別に読み込みます。</p>
+          <p><a class="download" href="./wipes.js" download>wipes.js をダウンロード</a></p>
+          <p class="small">version 2.0.0（2026.12.20）・約 23KB</p>
+        </header>
+        <ol>
+          <li>
+            <h3>GSAP の読み込み先を head に書く</h3>
+            <p>ほかのモジュールより前に置きます。Vite などのバンドラーを使う場合は、代わりに <code>npm install gsap</code> を実行してください。</p>
+            <pre tabindex="0"><code>&lt;script type="importmap"&gt;
+{
+  "imports": {
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+    "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
+  }
+}
+&lt;/script&gt;
+&lt;script type="module" src="./main.js"&gt;&lt;/script&gt;</code></pre>
+          </li>
+          <li>
+            <h3>main.js で Wipes を動かす</h3>
+            <pre tabindex="0"><code>import { Wipes } from './wipes.js';
+
+new Wipes();</code></pre>
+          </li>
+          <li>
+            <h3>表示したい要素に wipe を付ける</h3>
+            <p>ほかのクラスを足すと、動きが変わります。</p>
+            <pre tabindex="0"><code>&lt;div class="wipe stripe10 45deg"&gt;
+  &lt;img src="photo.jpg" alt="" /&gt;
+&lt;/div&gt;</code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <div class="band" id="shapes">
+        <section class="group" id="default">
+          <header>
+            <h2>カバーが走り、中身が現れる</h2>
+            <p>種類を指定しないときの動きです。</p>
+          </header>
+          <div class="samples three">
+            <article class="sample">
+              <div class="wipe"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe</code></h3>
+                <button type="button" class="again" aria-label="wipe をもう一度再生">もう一度</button>
               </div>
-              <div>
-                <h3>item</h3>
-                <p>
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                  Natus nulla magnam distinctio.
-                </p>
+              <p>左から右へ 1 枚のカバーが走ります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe 45deg"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe 45deg</code></h3>
+                <button type="button" class="again" aria-label="wipe 45deg をもう一度再生">もう一度</button>
               </div>
-            </div>
+              <p>走る向きを、時計回りの角度で変えられます。-135deg のような負の値も使えます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe delay.5"><div class="words"><strong>営業のご案内</strong><p>平日は朝 8 時から。焼きたてのパンは 10 時ごろ並びます。</p></div></div>
+              <div class="sample-head">
+                <h3><code>wipe delay.5</code></h3>
+                <button type="button" class="again" aria-label="wipe delay.5 をもう一度再生">もう一度</button>
+              </div>
+              <p>写真でなくても、中身の種類や数は問いません</p>
+            </article>
           </div>
+        </section>
+
+        <section class="group" id="stripe">
+          <header>
+            <h2>stripe：帯に分かれる</h2>
+            <p>末尾の数字が本数です。書かなければ 5 本になります。</p>
+          </header>
+          <div class="samples three">
+            <article class="sample">
+              <div class="wipe stripe"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe stripe</code></h3>
+                <button type="button" class="again" aria-label="wipe stripe をもう一度再生">もう一度</button>
+              </div>
+              <p>5 本の帯で開きます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe stripe10"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe stripe10</code></h3>
+                <button type="button" class="again" aria-label="wipe stripe10 をもう一度再生">もう一度</button>
+              </div>
+              <p>10 本に増やした例です</p>
+            </article>
+            <article class="sample">
+              <div class="wipe stripe 45deg"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe stripe 45deg</code></h3>
+                <button type="button" class="again" aria-label="wipe stripe 45deg をもう一度再生">もう一度</button>
+              </div>
+              <p>角度と組み合わせられます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="windmill">
+          <header>
+            <h2>windmill：扇が回る</h2>
+            <p>末尾の数字が扇の数です。書かなければ 1 枚になります。</p>
+          </header>
+          <div class="samples four">
+            <article class="sample">
+              <div class="wipe windmill"><img src="./assets/latte-CNyLb5_C.jpg" alt="ラテアートの入ったカップ" width="600" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe windmill</code></h3>
+                <button type="button" class="again" aria-label="wipe windmill をもう一度再生">もう一度</button>
+              </div>
+              <p>1 枚の扇がぐるりと回ります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe windmill3"><img src="./assets/latte-CNyLb5_C.jpg" alt="ラテアートの入ったカップ" width="600" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe windmill3</code></h3>
+                <button type="button" class="again" aria-label="wipe windmill3 をもう一度再生">もう一度</button>
+              </div>
+              <p>3 枚に増やした例です</p>
+            </article>
+            <article class="sample">
+              <div class="wipe windmill round"><img src="./assets/latte-CNyLb5_C.jpg" alt="ラテアートの入ったカップ" width="600" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe windmill</code></h3>
+                <button type="button" class="again" aria-label="wipe windmill をもう一度再生">もう一度</button>
+              </div>
+              <p>丸く切り抜いた写真によく合います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe windmill3 round"><img src="./assets/plant-GSocIXvP.jpg" alt="ガラス越しに見える観葉植物と椅子" width="600" height="900" /></div>
+              <div class="sample-head">
+                <h3><code>wipe windmill3</code></h3>
+                <button type="button" class="again" aria-label="wipe windmill3 をもう一度再生">もう一度</button>
+              </div>
+              <p>プロフィール写真などに使えます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="ripple">
+          <header>
+            <h2>ripple：波紋が広がる</h2>
+            <p>末尾の数字が輪の数です。書かなければ 1 つになります。</p>
+          </header>
+          <div class="samples three">
+            <article class="sample">
+              <div class="wipe ripple"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe ripple</code></h3>
+                <button type="button" class="again" aria-label="wipe ripple をもう一度再生">もう一度</button>
+              </div>
+              <p>中心から 1 つの輪が広がります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe ripple3"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe ripple3</code></h3>
+                <button type="button" class="again" aria-label="wipe ripple3 をもう一度再生">もう一度</button>
+              </div>
+              <p>3 重の輪にした例です</p>
+            </article>
+            <article class="sample">
+              <div class="wipe ripple8"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe ripple8</code></h3>
+                <button type="button" class="again" aria-label="wipe ripple8 をもう一度再生">もう一度</button>
+              </div>
+              <p>輪を細かくした例です</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="band sky" id="particles">
+        <section class="group" id="kinds">
+          <header>
+            <h2>花や鳥が吹き抜ける</h2>
+            <p>吹き抜ける間に、後ろで中身が入れ替わります。所要時間は duration の 3 倍です。sakura40 のように末尾の数字で数を変えられます（上限 400）。横長や縦長の枠では、隙間が空かないよう自動で増えます。</p>
+          </header>
+          <div class="samples four">
+            <article class="sample">
+              <div class="wipe sakura"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe sakura</code></h3>
+                <button type="button" class="again" aria-label="wipe sakura をもう一度再生">もう一度</button>
+              </div>
+              <p>桜の花びら120枚が舞います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe icho"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe icho</code></h3>
+                <button type="button" class="again" aria-label="wipe icho をもう一度再生">もう一度</button>
+              </div>
+              <p>銀杏の葉90枚が舞います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe momiji"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe momiji</code></h3>
+                <button type="button" class="again" aria-label="wipe momiji をもう一度再生">もう一度</button>
+              </div>
+              <p>紅と橙の紅葉90枚が舞います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe chidori"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+              <div class="sample-head">
+                <h3><code>wipe chidori</code></h3>
+                <button type="button" class="again" aria-label="wipe chidori をもう一度再生">もう一度</button>
+              </div>
+              <p>千鳥60羽が羽ばたいて横切ります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe gyogun"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe gyogun</code></h3>
+                <button type="button" class="again" aria-label="wipe gyogun をもう一度再生">もう一度</button>
+              </div>
+              <p>クマノミ120匹が右から左へ泳ぎます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe bara"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe bara</code></h3>
+                <button type="button" class="again" aria-label="wipe bara をもう一度再生">もう一度</button>
+              </div>
+              <p>薔薇の花びら100枚に、開いた花が混ざります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe yuri"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe yuri</code></h3>
+                <button type="button" class="again" aria-label="wipe yuri をもう一度再生">もう一度</button>
+              </div>
+              <p>白と薄桃色の百合70輪が舞います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe himawari"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+              <div class="sample-head">
+                <h3><code>wipe himawari</code></h3>
+                <button type="button" class="again" aria-label="wipe himawari をもう一度再生">もう一度</button>
+              </div>
+              <p>夏空の色を背に、向日葵80輪が舞います</p>
+            </article>
+            <article class="sample">
+              <div class="wipe yuki"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe yuki</code></h3>
+                <button type="button" class="again" aria-label="wipe yuki をもう一度再生">もう一度</button>
+              </div>
+              <p>結晶と丸い雪130片が降ります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe donguri"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe donguri</code></h3>
+                <button type="button" class="again" aria-label="wipe donguri をもう一度再生">もう一度</button>
+              </div>
+              <p>どんぐり90個が坂を転がります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe temari"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe temari</code></h3>
+                <button type="button" class="again" aria-label="wipe temari をもう一度再生">もう一度</button>
+              </div>
+              <p>手まり60個が回りながら弾みます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe kaeru"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+              <div class="sample-head">
+                <h3><code>wipe kaeru</code></h3>
+                <button type="button" class="again" aria-label="wipe kaeru をもう一度再生">もう一度</button>
+              </div>
+              <p>カエル60匹がためてから跳ねます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="season">
+          <header>
+            <h2>季節と、自分の画像</h2>
+            <p>season は、見る人の日付で種類が変わります。設定の particles に画像を登録すると、その名前がクラスになります。</p>
+          </header>
+          <div class="samples two">
+            <article class="sample">
+              <div class="wipe season"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+              <div class="sample-head">
+                <h3><code>wipe season</code></h3>
+                <button type="button" class="again" aria-label="wipe season をもう一度再生">もう一度</button>
+              </div>
+              <p>3〜5月は sakura、6〜8月は himawari、9〜11月は momiji、12〜2月は yuki になります</p>
+            </article>
+            <article class="sample">
+              <div class="wipe butterfly"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe butterfly</code></h3>
+                <button type="button" class="again" aria-label="wipe butterfly をもう一度再生">もう一度</button>
+              </div>
+              <p>青と黄色の蝶の画像を登録した例です</p>
+            </article>
+          </div>
+        </section>
+        <pre tabindex="0"><code>new Wipes({
+  particles: {
+    butterfly: {
+      images: ['./images/butterfly-blue.svg', './images/butterfly-yellow.svg'],
+      motion: 'flap',<i> // flutter / flap / swim / roll / bounce / hop</i>
+      veil: '#e3f1dc',<i> // 中身の切り替えを隠す幕の色</i>
+      count: 60,
+      size: 0.25,<i> // 枠の短い辺に対する割合</i>
+    },
+  },
+});</code></pre>
+      </div>
+
+      <div class="band" id="timing">
+        <section class="group" id="delay">
+          <header>
+            <h2>delay：順番に開く</h2>
+            <p>末尾の数字は、設定の duration（初期値 0.6 秒）に対する倍率です。delay だけなら 1 倍、0.5 倍は delay.5 と書けます。</p>
+          </header>
+          <div class="samples four">
+            <article class="sample">
+              <div class="wipe"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe</code></h3>
+                <button type="button" class="again" aria-label="wipe をもう一度再生">もう一度</button>
+              </div>
+              <p>遅延なし</p>
+            </article>
+            <article class="sample">
+              <div class="wipe delay.5"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe delay.5</code></h3>
+                <button type="button" class="again" aria-label="wipe delay.5 をもう一度再生">もう一度</button>
+              </div>
+              <p>0.3 秒後</p>
+            </article>
+            <article class="sample">
+              <div class="wipe delay"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe delay</code></h3>
+                <button type="button" class="again" aria-label="wipe delay をもう一度再生">もう一度</button>
+              </div>
+              <p>0.6 秒後</p>
+            </article>
+            <article class="sample">
+              <div class="wipe delay1.5"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+              <div class="sample-head">
+                <h3><code>wipe delay1.5</code></h3>
+                <button type="button" class="again" aria-label="wipe delay1.5 をもう一度再生">もう一度</button>
+              </div>
+              <p>0.9 秒後</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="duration">
+          <header>
+            <h2>duration：速さを変える</h2>
+            <p>こちらも、設定の duration に対する倍率です。</p>
+          </header>
+          <div class="samples three">
+            <article class="sample">
+              <div class="wipe duration.5"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe duration.5</code></h3>
+                <button type="button" class="again" aria-label="wipe duration.5 をもう一度再生">もう一度</button>
+              </div>
+              <p>半分の時間で開きます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe duration"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe duration</code></h3>
+                <button type="button" class="again" aria-label="wipe duration をもう一度再生">もう一度</button>
+              </div>
+              <p>設定どおりの時間です</p>
+            </article>
+            <article class="sample">
+              <div class="wipe duration5"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe duration5</code></h3>
+                <button type="button" class="again" aria-label="wipe duration5 をもう一度再生">もう一度</button>
+              </div>
+              <p>5 倍の時間をかけて開きます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="root-margin">
+          <header>
+            <h2>root-margin：開く位置を決める</h2>
+            <p>指定しなければ、画面によく入ってから開きます。数字を付けると、要素の上端が画面の上からその％に来たときに開きます。</p>
+          </header>
+          <div class="samples three">
+            <article class="sample">
+              <div class="wipe"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe</code></h3>
+                <button type="button" class="again" aria-label="wipe をもう一度再生">もう一度</button>
+              </div>
+              <p>画面によく入ったら開きます（auto）</p>
+            </article>
+            <article class="sample">
+              <div class="wipe root-margin50"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe root-margin50</code></h3>
+                <button type="button" class="again" aria-label="wipe root-margin50 をもう一度再生">もう一度</button>
+              </div>
+              <p>上端が画面の真ん中に来たら開きます</p>
+            </article>
+            <article class="sample">
+              <div class="wipe root-margin20"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe root-margin20</code></h3>
+                <button type="button" class="again" aria-label="wipe root-margin20 をもう一度再生">もう一度</button>
+              </div>
+              <p>上端が画面の上のほうに来たら開きます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="replay">
+          <header>
+            <h2>replay：戻ったらやり直す</h2>
+            <p>開く位置より上へスクロールして戻ると閉じ、もう一度入ると開きます。</p>
+          </header>
+          <div class="samples two">
+            <article class="sample">
+              <div class="wipe replay"><img src="./assets/window-BROL46cQ.jpg" alt="本と鉢植えが並ぶ窓辺の席" width="1200" height="750" /></div>
+              <div class="sample-head">
+                <h3><code>wipe replay</code></h3>
+                <button type="button" class="again" aria-label="wipe replay をもう一度再生">もう一度</button>
+              </div>
+              <p>上下にスクロールして確かめてください</p>
+            </article>
+            <article class="sample">
+              <div class="wipe windmill4 replay"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe windmill4 replay</code></h3>
+                <button type="button" class="again" aria-label="wipe windmill4 replay をもう一度再生">もう一度</button>
+              </div>
+              <p>ほかのクラスと組み合わせられます</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="group" id="screen">
+          <header>
+            <h2>sp: / pc:：画面幅で切り替える</h2>
+            <p>クラスの前に付けると、768px 未満（sp:）か 768px 以上（pc:）のときだけ効きます。付いていないものより優先されます。</p>
+          </header>
+          <div class="samples two">
+            <article class="sample">
+              <div class="wipe stripe sp:ripple"><img src="./assets/cafe-CnN1YJVK.jpg" alt="照明の下でにぎわうカフェの店内" width="1200" height="720" /></div>
+              <div class="sample-head">
+                <h3><code>wipe stripe sp:ripple</code></h3>
+                <button type="button" class="again" aria-label="wipe stripe sp:ripple をもう一度再生">もう一度</button>
+              </div>
+              <p>広い画面では stripe、狭い画面では ripple。今の画面では <b id="screen-now"></b> です</p>
+            </article>
+            <article class="sample">
+              <div class="wipe delay1 sp:delay0"><img src="./assets/table-B5Vl8rl8.jpg" alt="クロワッサンとアイスカフェラテの載ったテーブル" width="900" height="600" /></div>
+              <div class="sample-head">
+                <h3><code>wipe delay1 sp:delay0</code></h3>
+                <button type="button" class="again" aria-label="wipe delay1 sp:delay0 をもう一度再生">もう一度</button>
+              </div>
+              <p>横に並ぶ画面でだけ、時間差を付けます</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="band control" id="control">
+        <div class="wipe windmill6 duration5" id="control-target"><img src="./assets/terrace-jBEIldI4.jpg" alt="夜のカフェの、ガラス越しの店内" width="1600" height="640" /></div>
+        <div>
+          <h2>あとから止める、動かす</h2>
+          <p><code>get()</code> で、要素ごとのアニメーションを操作できます。</p>
+          <progress id="progress" max="1" value="0" aria-label="進み具合"></progress>
+          <div class="buttons">
+            <button type="button" data-action="restart">restart</button>
+            <button type="button" data-action="pause">pause</button>
+            <button type="button" data-action="play">play</button>
+          </div>
+          <pre tabindex="0"><code>const wipes = new Wipes();
+const photo = wipes.get('#photo');
+
+photo.pause();
+photo.play();
+photo.restart();
+photo.destroy();<i> // 終わった状態にして破棄する</i></code></pre>
         </div>
       </section>
-      <section class="stripe">
-        <h2>stripe</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>stripe</h3>
-            <p>デフォルトでは5本のラインに分かれます</p>
-            <div class="wipe box stripe">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
+
+      <section class="band" id="settings">
+        <h2>設定</h2>
+        <p>すべて省略できます。<code>new Wipes({ coverColor: '#000' })</code> のように渡します。</p>
+        <dl class="options">
+          <div>
+            <dt><code>coverColor</code></dt>
+            <dd class="default"><span>初期値</span> <code>'#eaeaea'</code></dd>
+            <dd>カバーの色。このページでは赤にしています</dd>
           </div>
-          <div class="card">
-            <h3>stripe10</h3>
-            <p>末尾の数字でラインの数を制御できます</p>
-            <div class="wipe box stripe10">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
+          <div>
+            <dt><code>rootMargin</code></dt>
+            <dd class="default"><span>初期値</span> <code>'auto'</code></dd>
+            <dd>発火地点。auto は要素の高さに合わせて、画面によく入ってから発火します。数値なら、上端が画面の上からその％に来たら発火します</dd>
           </div>
-        </div>
+          <div>
+            <dt><code>duration</code></dt>
+            <dd class="default"><span>初期値</span> <code>0.6</code></dd>
+            <dd>所要時間（秒）。前半でカバーが広がり、後半で消えます</dd>
+          </div>
+          <div>
+            <dt><code>delay</code></dt>
+            <dd class="default"><span>初期値</span> <code>0</code></dd>
+            <dd>発火を遅らせる時間（秒）</dd>
+          </div>
+          <div>
+            <dt><code>initialScale</code></dt>
+            <dd class="default"><span>初期値</span> <code>1.2</code></dd>
+            <dd>中身の初期倍率。この大きさで現れ、等倍に戻ります</dd>
+          </div>
+          <div>
+            <dt><code>angle</code></dt>
+            <dd class="default"><span>初期値</span> <code>0</code></dd>
+            <dd>カバーが走る角度（stripe と、種類の指定なしで有効）</dd>
+          </div>
+          <div>
+            <dt><code>lines</code></dt>
+            <dd class="default"><span>初期値</span> <code>5</code></dd>
+            <dd>stripe の本数</dd>
+          </div>
+          <div>
+            <dt><code>division</code></dt>
+            <dd class="default"><span>初期値</span> <code>1</code></dd>
+            <dd>windmill の扇の数</dd>
+          </div>
+          <div>
+            <dt><code>rings</code></dt>
+            <dd class="default"><span>初期値</span> <code>1</code></dd>
+            <dd>ripple の輪の数</dd>
+          </div>
+          <div>
+            <dt><code>breakpoint</code></dt>
+            <dd class="default"><span>初期値</span> <code>768</code></dd>
+            <dd>sp: と pc: の境目（px）</dd>
+          </div>
+          <div>
+            <dt><code>classPrefix</code></dt>
+            <dd class="default"><span>初期値</span> <code>''</code></dd>
+            <dd>クラスの接頭辞。'au-' にすると wipe au-stripe のように書きます。duration-300 のようなクラスを使うサイト（Tailwind CSS など）では指定してください</dd>
+          </div>
+          <div>
+            <dt><code>particles</code></dt>
+            <dd class="default"><span>初期値</span> <code>{}</code></dd>
+            <dd>画像で描くパーティクルの登録</dd>
+          </div>
+        </dl>
       </section>
-      <section class="angle">
-        <h2>angle</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>45deg</h3>
-            <p>カバーが走る角度を任意に設定できます。</p>
-            <div class="wipe box 45deg">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>stripe 45deg</h3>
-            <p>ストライプでも同様です</p>
-            <div class="wipe box 45deg stripe">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="windmill">
-        <h2>windmill</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>windmill</h3>
-            <p>円を描くようにカバーが走ります</p>
-            <div class="wipe box windmill">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>windmill3</h3>
-            <p>末尾に数字をいれると羽の数を増やせます</p>
-            <div class="wipe box windmill3">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h3>windmill</h3>
-            <p>プロフィールなど円形の画像に効果的です</p>
-            <div class="wipe box circle windmill">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>windmill3</h3>
-            <p>プロフィールなど円形の画像に効果的です</p>
-            <div class="wipe box circle windmill3">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="ripple">
-        <h2>ripple</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>ripple</h3>
-            <p>波紋が広がるようにカバーが展開します</p>
-            <div class="wipe box ripple duration5">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>ripple3</h3>
-            <p>末尾に数字をいれると輪の数を増やせます</p>
-            <div class="wipe box ripple3 duration5">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="delay">
-        <h2>delay</h2>
-        <p>
-          アニメーション完了までの時間（初期設定0.6秒）✕末尾の数字の時間、発火のタイミングを遅らせます。<br />小数点以下の数値も設定できます
-        </p>
-        <div class="grid">
-          <div class="card">
-            <h3>default</h3>
-            <p>遅延無しで発火します</p>
-            <div class="wipe box">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>delay.5</h3>
-            <p>値が1未満の場合、0は省略可能です</p>
-            <div class="wipe box delay.5">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>delay</h3>
-            <p>数字がない場合delay1と同じになります</p>
-            <div class="wipe box delay">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="duration">
-        <h2>duration</h2>
-        <p>
-          アニメーション完了までの時間（初期設定0.6秒）を末尾の数字の倍率に変更します。<br />小数点以下の数値も設定できます
-        </p>
-        <div class="grid">
-          <div class="card">
-            <h3>default</h3>
-            <p>
-              数字がない場合インスタンスの際に設定した時間（初期設定0.6秒）で完了します
-            </p>
-            <div class="wipe box duration">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>duration.5</h3>
-            <p>値が1未満の場合、（初期設定0.6秒）より短くなります</p>
-            <div class="wipe box duration.5">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>duration5</h3>
-            <p>数字で指定した倍率だけ完了までの時間が長くなります</p>
-            <div class="wipe box duration5">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="root-margin">
-        <h2>root-margin</h2>
-        <p>発火位置を画面の上部からのパーセンテージで指定します</p>
-        <div class="grid">
-          <div class="card">
-            <h3>default</h3>
-            <p>要素が画面の上から80%の位置まで来たら発火します</p>
-            <div class="wipe box">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>root-margin50</h3>
-            <p>要素が画面の上から50%の位置まで来たら発火します</p>
-            <div class="wipe box root-margin50">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-          <div class="card">
-            <h3>root-margin20</h3>
-            <p>要素が画面の上から20%の位置まで来たら発火します</p>
-            <div class="wipe box root-margin20">
-              <figure><img src="./assets/01-KekMbyul.jpg" alt="" /></figure>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="box"></div>
-      <div class="box"></div>
-    </div>
+    </main>
+
+    <footer class="band">
+      <p><a href="https://github.com/naobeep/Wipes">GitHub：naobeep/Wipes</a></p>
+      <p>GSAP の名称、および著作権・商標権などの知的財産権は <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の <a href="https://gsap.com/standard-license">Standard License</a> に基づいて使用しています。</p>
+    </footer>
   </body>
 </html>
